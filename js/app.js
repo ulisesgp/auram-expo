@@ -160,8 +160,9 @@
       var on = !caja.classList.contains("encendida");
       caja.classList.toggle("encendida", on);
       caja.closest(".portada__visual").classList.toggle("iluminada", on);
+      $("#inicio").classList.toggle("de-noche", on);
       b.setAttribute("aria-pressed", String(on));
-      txt.textContent = on ? "Ya está encendida. ¿Armamos tu bolsa?" : "Toca para encenderla";
+      txt.textContent = on ? "Ya está encendida. Tócala otra vez para apagarla." : "Toca para encenderla";
       cta.tabIndex = on ? 0 : -1;
     });
   }
