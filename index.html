@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURAM · Velas navideñas artesanales con figura</title>
+  <meta name="description" content="Velas aromáticas hechas a mano por estudiantes del CECyT 13: 8 figuras navideñas y 6 aromas, en bolsa con moño y listas para regalar. Apártalas para la Expo Mercadológica o pídelas por WhatsApp.">
+  <meta name="theme-color" content="#5A1A1A">
+  <meta property="og:title" content="AURAM · Velas navideñas artesanales con figura">
+  <meta property="og:description" content="8 figuras navideñas y 6 aromas, a $35 cada una. Hechas a mano por estudiantes del CECyT 13.">
+  <meta property="og:image" content="img/velas/09-pinguino-verde-agua-640.webp">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Íconos (SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-basura" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></symbol>
+  <symbol id="i-moño" viewBox="0 0 24 24"><path d="M12 10c-2-4-7-5-8-3s2 5 8 3zm0 0c2-4 7-5 8-3s-2 5-8 3zm0 0l-3 9m3-9l3 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-mano" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-1.5V5a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.6 0-4-1.3-5.3-3.4L4.2 13a1.5 1.5 0 0 1 2.6-1.5L8 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 14.5a4.5 4.5 0 0 1 6 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="encabezado" id="encabezado">
+  <div class="encabezado__dentro contenedor">
+    <a class="marca" href="#inicio" aria-label="AURAM, ir al inicio">
+      <span class="emblema" aria-hidden="true">
+        <img src="img/logo/emblema-96.webp" srcset="img/logo/emblema-96.webp 96w, img/logo/emblema-192.webp 192w" sizes="44px" width="44" height="44" alt="">
+        <span class="emblema__luz"></span>
+        <svg class="emblema__flama" viewBox="0 0 20 30"><path d="M10 1C12 8 18 12 18 19a8 8 0 0 1-16 0c0-5 4-7 5-12 1 3 2 4 3 5 0-4 0-7 0-11z"/></svg>
+      </span>
+      <img class="marca__palabra" src="img/logo/palabra-auram.webp" width="106" height="20" alt="">
+    </a>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#aromas">Aromas</a></li>
+        <li><a href="#por-que">Por qué AURAM</a></li>
+        <li><a href="#como-pedir">Cómo pedir</a></li>
+      </ul>
+    </nav>
+
+    <div class="encabezado__acciones">
+      <button class="btn-icono boton-menu" id="botonMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <button class="boton-bolsa" id="botonBolsa" aria-controls="bolsa" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#i-bolsa"/></svg>
+        <span>Mi bolsa</span>
+        <span class="contador" id="contador" aria-hidden="true">0</span>
+        <span class="sr" id="contadorSr">, 0 piezas</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="portada" id="inicio" aria-labelledby="titulo-portada">
+    <div class="nieve" id="nieve" aria-hidden="true"></div>
+    <div class="portada__dentro contenedor">
+      <div class="portada__texto">
+        <p class="etiqueta" id="etiquetaExpo">
+          <span class="etiqueta__punto" aria-hidden="true"></span>
+          <span id="etiquetaTexto">Expo Mercadológica · <span data-dia>Hoy</span> de 9:00 a 11:00 · Stand en el gimnasio</span>
+        </p>
+        <h1 id="titulo-portada">Un pino, un pingüino o una estrella: velas navideñas para regalarle a todo tu grupo</h1>
+        <p class="portada__sub">Velas aromáticas hechas a mano en 8 figuras y 6 aromas, a $35 cada una. Van en su bolsa con moño, listas para el intercambio.</p>
+        <p class="portada__precio"><strong>$35</strong> <span>cada una · Pago en efectivo en el stand.</span></p>
+        <div class="botones">
+          <a class="btn btn--primario" href="#catalogo" data-armar>Armar mi bolsa</a>
+          <a class="btn btn--secundario" href="#catalogo">Ver las 8 figuras</a>
+        </div>
+        <p class="portada__nota">Hechas por estudiantes del CECyT 13 del IPN.</p>
+        <p class="cuenta" id="cuenta" role="timer" aria-live="off">
+          <svg aria-hidden="true"><use href="#i-reloj"/></svg>
+          <span id="cuentaTexto">Quedan <b>2</b> h <b>00</b> min de expo</span>
+        </p>
+      </div>
+
+      <div class="portada__visual">
+        <div class="collage" aria-hidden="true">
+          <img class="collage__foto f1" src="img/velas/01-pino-verde-dorado-360.webp" width="360" height="480" alt="">
+          <img class="collage__foto f2" src="img/velas/09-pinguino-verde-agua-360.webp" width="360" height="480" alt="">
+          <img class="collage__foto f3" src="img/velas/07-estrellas-verde-agua-amarilla-360.webp" width="360" height="480" alt="">
+          <img class="collage__foto f4" src="img/velas/02-muneco-nieve-verde-agua-360.webp" width="360" height="480" alt="">
+        </div>
+        <p class="sr">Fotos reales de las velas: pino, pingüino, estrellas y muñeco de nieve, cada una en su bolsa de celofán con moño guinda.</p>
+
+        <div class="enciende" id="enciende">
+          <button class="enciende__vela" id="enciendeBoton" aria-pressed="false" aria-describedby="enciendeTexto">
+            <svg viewBox="0 0 80 130" aria-hidden="true">
+              <defs>
+                <radialGradient id="g-luz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+                <linearGradient id="g-flama" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8892B"/><stop offset=".55" stop-color="#F7C04A"/><stop offset="1" stop-color="#FFF1C2"/></linearGradient>
+                <linearGradient id="g-cera" x1="0" x2="1"><stop offset="0" stop-color="#EDE6D3"/><stop offset=".5" stop-color="#FBF8EE"/><stop offset="1" stop-color="#E4DAC2"/></linearGradient>
+              </defs>
+              <circle class="enciende__halo" cx="40" cy="36" r="34" fill="url(#g-luz)"/>
+              <g class="enciende__humo"><circle cx="40" cy="38" r="3"/><circle cx="43" cy="30" r="4"/><circle cx="38" cy="22" r="5"/></g>
+              <g class="enciende__fuego"><path d="M40 14c4 9 9 13 9 21a9 9 0 0 1-18 0c0-7 6-10 9-21z" fill="url(#g-flama)"/><path d="M40 30c2 4 4 6 4 9a4 4 0 0 1-8 0c0-3 2-5 4-9z" fill="#FFF8E1"/></g>
+              <path d="M40 46v-6" stroke="#3A2A20" stroke-width="2" stroke-linecap="round"/>
+              <rect x="20" y="46" width="40" height="72" rx="6" fill="url(#g-cera)"/>
+              <path d="M20 52c6 4 34 4 40 0" stroke="#E0D5BB" stroke-width="2" fill="none"/>
+              <rect x="20" y="88" width="40" height="9" fill="#5A1A1A"/>
+              <path d="M30 88l-4 14 6-4 4 5 1-15" fill="#7A2626"/>
+            </svg>
+          </button>
+          <p class="enciende__texto" id="enciendeTexto">Toca para encenderla</p>
+          <a class="btn btn--primario btn--chico enciende__cta" href="#catalogo" tabindex="-1" data-armar>Armar mi bolsa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATÁLOGO ============ -->
+  <section class="seccion catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+    <div class="contenedor">
+      <div class="seccion__cabeza revelar">
+        <p class="sello">Cualquier diseño, $35</p>
+        <h2 id="titulo-catalogo">Elige tu figura</h2>
+        <p>Ocho figuras, cada una en el aroma que tú elijas. Todas cuestan $35.</p>
+      </div>
+      <div class="filtros revelar" role="group" aria-label="Filtrar por color" id="filtros"></div>
+      <p class="sr" id="filtroEstado" aria-live="polite"></p>
+      <ul class="rejilla" id="rejilla"></ul>
+    </div>
+  </section>
+
+  <!-- ============ AROMAS ============ -->
+  <section class="seccion aromas" id="aromas" aria-labelledby="titulo-aromas">
+    <div class="contenedor">
+      <div class="seccion__cabeza revelar">
+        <h2 id="titulo-aromas">Seis aromas para elegir</h2>
+      </div>
+      <ul class="aromas__lista" id="aromasLista"></ul>
+
+      <div class="juego revelar" id="juego" aria-labelledby="titulo-juego">
+        <div class="juego__cabeza">
+          <h3 id="titulo-juego">¿Qué aroma eres?</h3>
+          <p>Tres preguntas rápidas y te recomendamos un aroma y una figura.</p>
+        </div>
+        <div class="juego__cuerpo" id="juegoCuerpo" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POR QUÉ AURAM ============ -->
+  <section class="seccion porque" id="por-que" aria-labelledby="titulo-porque">
+    <div class="contenedor">
+      <div class="seccion__cabeza revelar">
+        <h2 id="titulo-porque">Hay velas para lucir en una mesa. Las nuestras son para repartir.</h2>
+        <p>Son pequeñas, tienen forma navideña y van en su propia bolsa con moño. Cuestan $35 cada una, así que con $350 le das una a 10 personas.</p>
+      </div>
+      <ul class="razones">
+        <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-grupo"/></svg></span><h3>Una para cada quien</h3><p>$35 por vela. Alcanza para todo tu intercambio.</p></li>
+        <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-moño"/></svg></span><h3>Listas para regalar</h3><p>Cada una va en su bolsa de celofán con moño guinda.</p></li>
+        <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-mano"/></svg></span><h3>Hechas a mano en tu escuela</h3><p>Las hacemos estudiantes del CECyT 13, figura por figura.</p></li>
+      </ul>
+
+      <div class="calculadora revelar" aria-labelledby="titulo-calc">
+        <h3 id="titulo-calc">¿Para cuántas personas?</h3>
+        <div class="calculadora__control">
+          <button class="btn-redondo" id="calcMenos" aria-label="Una persona menos"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
+          <label class="sr" for="calcRango">Número de personas</label>
+          <input type="range" id="calcRango" min="1" max="30" value="10" step="1">
+          <button class="btn-redondo" id="calcMas" aria-label="Una persona más"><svg aria-hidden="true"><use href="#i-mas"/></svg></button>
+        </div>
+        <p class="calculadora__resultado" aria-live="polite"><span id="calcPersonas">10</span> <span id="calcPalabra">personas</span> = <strong>$<span id="calcTotal">350</span></strong></p>
+        <a class="btn btn--primario" href="#catalogo" data-armar>Armar mi bolsa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO PEDIR ============ -->
+  <section class="seccion pasos" id="como-pedir" aria-labelledby="titulo-pasos">
+    <div class="contenedor">
+      <div class="seccion__cabeza revelar">
+        <h2 id="titulo-pasos">Tu bolsa en 3 pasos</h2>
+      </div>
+      <ol class="pasos__lista">
+        <li class="paso revelar"><span class="paso__num" aria-hidden="true">1</span><p>Elige tus figuras y aromas.</p></li>
+        <li class="paso revelar" id="paso2"><span class="paso__num" aria-hidden="true">2</span><p>Toca «Apartar mi pedido» y enséñanos la pantalla en el stand.</p></li>
+        <li class="paso revelar"><span class="paso__num" aria-hidden="true">3</span><p>Pagas y te llevas tu bolsa con moño.</p></li>
+      </ol>
+      <p class="pasos__nota revelar">¿No alcanzas a pasar al stand? <a href="#" data-wa-directo>Mándanos tu pedido por WhatsApp</a> y acordamos la entrega.</p>
+    </div>
+  </section>
+
+  <!-- ============ HISTORIA ============ -->
+  <section class="seccion historia" id="historia" aria-labelledby="titulo-historia">
+    <div class="contenedor historia__dentro">
+      <img class="historia__logo revelar" src="img/logo/logo-completo.webp" width="240" height="330" loading="lazy" alt="Logo de AURAM: emblema circular guinda con una A y una flama">
+      <div class="revelar">
+        <h2 id="titulo-historia">Empezamos por el estrés de la escuela</h2>
+        <p>Somos un equipo de estudiantes del CECyT 13. Entre exámenes, tareas y entregas, nos dimos cuenta de que a casi todos nos hacía falta un rato tranquilo. Por eso empezamos a hacer velas a mano, con figuras que dan gusto tener en el escritorio y aromas que llenan el cuarto. AURAM es nuestra empresa y cada vela pasa por nuestras manos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="seccion preguntas" id="preguntas" aria-labelledby="titulo-preguntas">
+    <div class="contenedor contenedor--angosto">
+      <div class="seccion__cabeza revelar">
+        <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+      </div>
+      <div class="acordeon revelar">
+        <details><summary>¿Dónde las compro?</summary><p>En nuestro stand de la Expo Mercadológica, dentro del gimnasio del CECyT 13, <span data-dia-min>hoy</span> de 9:00 a 11:00.</p></details>
+        <details><summary>¿Cuánto cuestan?</summary><p>$35 cada una, cualquier diseño.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>En efectivo, en el stand. Por ahora no aceptamos transferencias.</p></details>
+        <details><summary>¿Hacen pedidos para intercambio o posada?</summary><p>Sí. Arma tu bolsa con las piezas que necesites y apártala, o escríbenos por WhatsApp.</p></details>
+        <details><summary>¿Y si se acaban?</summary><p>Llevamos piezas contadas a la expo. Si se acaba tu figura, te la hacemos por pedido y acordamos la entrega. <mark class="falta">[FALTA: confirmar que sí hacen pedidos después de la expo y en cuántos días]</mark></p></details>
+        <details><summary>¿Puedo pedir un color o aroma que no aparece?</summary><p>Escríbenos por WhatsApp y te decimos si se puede.</p></details>
+        <details><summary>¿Cómo cuido mi vela?</summary><p>Enciéndela sobre un plato o base que aguante el calor, lejos de cortinas, y no la dejes prendida si sales del cuarto.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LLAMADO FINAL ============ -->
+  <section class="final" id="final" aria-labelledby="titulo-final">
+    <div class="contenedor final__dentro revelar">
+      <h2 id="titulo-final">Pasa por tu bolsa antes de las 11:00</h2>
+      <p id="finalTexto">Elige figuras y aromas, apártalas aquí y recógelas en el gimnasio. Lleva efectivo.</p>
+      <a class="btn btn--dorado" href="#catalogo" id="finalBoton" data-armar>Armar mi bolsa</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__dentro">
+    <img src="img/logo/emblema-96.webp" width="56" height="56" loading="lazy" alt="Emblema de AURAM">
+    <p><strong>AURAM, S.A. de C.V.</strong> · Velas aromáticas artesanales</p>
+    <p>Proyecto de estudiantes del CECyT No. 13 «Ricardo Flores Magón», IPN</p>
+    <p class="pie__enlaces">
+      <a href="https://wa.me/525574988805" target="_blank" rel="noopener" id="pieWa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp 55 7498 8805</a>
+      <span id="pieInsta"><svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram <mark class="falta">[FALTA]</mark></span>
+    </p>
+    <p class="pie__falta">Entregas después de la expo: <mark class="falta">[FALTA: dónde]</mark></p>
+    <p class="pie__copy">© 2026</p>
+  </div>
+</footer>
+
+<!-- ============ MI BOLSA (panel lateral) ============ -->
+<div class="velo" id="veloBolsa" hidden></div>
+<aside class="bolsa" id="bolsa" role="dialog" aria-modal="true" aria-labelledby="titulo-bolsa" hidden>
+  <div class="bolsa__cabeza">
+    <h2 id="titulo-bolsa">Mi bolsa</h2>
+    <button class="btn-icono" id="cerrarBolsa" aria-label="Cerrar mi bolsa"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <div class="bolsa__cuerpo">
+    <div class="celofan" id="celofan" aria-hidden="true">
+      <svg class="celofan__svg" viewBox="0 0 160 190">
+        <g class="celofan__cuello"><path d="M48 10 L80 52 L112 10 Z" fill="rgba(255,255,255,.55)" stroke="#C9C2B0" stroke-width="1.5" stroke-linejoin="round"/></g>
+        <path d="M30 52 H130 L136 180 H24 Z" fill="rgba(255,255,255,.6)" stroke="#C9C2B0" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="40" y="66" width="80" height="104" rx="3" fill="#fff" opacity=".9"/>
+        <g class="celofan__moño"><path d="M80 52c-10-14-30-16-30-6s18 10 30 6zm0 0c10-14 30-16 30-6s-18 10-30 6z" fill="#5A1A1A"/><path d="M80 52l-10 22M80 52l10 22" stroke="#5A1A1A" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="52" r="5" fill="#7A2626"/></g>
+        <path d="M34 58 L40 168" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+      </svg>
+      <div class="celofan__velas" id="celofanVelas"></div>
+      <p class="celofan__total" aria-hidden="true">$<span id="celofanTotal">0</span></p>
+    </div>
+
+    <p class="bolsa__vacia" id="bolsaVacia">Tu bolsa está vacía. Elige una figura en el catálogo.</p>
+    <ul class="bolsa__lista" id="bolsaLista"></ul>
+  </div>
+
+  <div class="bolsa__pie" id="bolsaPie">
+    <p class="bolsa__total"><span id="bolsaVelas">0 velas</span> <strong>$<span id="bolsaTotal">0</span></strong></p>
+    <p class="bolsa__pago">Pago en efectivo.</p>
+    <div class="campo">
+      <label for="nombre">Tu nombre <span class="campo__ayuda">(para buscar tu pedido)</span></label>
+      <input id="nombre" name="nombre" type="text" maxlength="40" autocomplete="given-name" aria-describedby="nombreError">
+      <p class="campo__error" id="nombreError" aria-live="polite"></p>
+    </div>
+    <button class="btn btn--primario btn--ancho" id="btnApartar">Apartar mi pedido</button>
+    <button class="btn btn--whatsapp btn--ancho" id="btnWhatsapp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Enviar por WhatsApp</button>
+  </div>
+  <button class="bolsa__ultimo" id="verUltimo" hidden>Ver mi último pedido</button>
+</aside>
+
+<!-- ============ RESUMEN PARA EL STAND ============ -->
+<div class="resumen" id="resumen" role="dialog" aria-modal="true" aria-labelledby="resumenTitulo" hidden>
+  <div class="resumen__caja">
+    <p class="resumen__marca"><img src="img/logo/emblema-96.webp" width="40" height="40" alt=""> AURAM</p>
+    <p class="resumen__folio-etq" id="resumenFolioEtq">Folio</p>
+    <p class="resumen__folio" id="resumenFolio">AUR-000</p>
+    <p class="resumen__sinfolio" id="resumenSinFolio" hidden>Sin folio, enséñale esta pantalla al equipo</p>
+    <h2 class="resumen__nombre" id="resumenTitulo">Ana</h2>
+    <ul class="resumen__lista" id="resumenLista"></ul>
+    <p class="resumen__total" id="resumenTotal">3 velas · $105</p>
+    <p class="resumen__paga" id="resumenPaga">Paga $105 en efectivo en el stand, dentro del gimnasio.</p>
+    <p class="resumen__hora" id="resumenHora"></p>
+    <div class="resumen__botones">
+      <a class="btn btn--whatsapp btn--ancho" id="resumenWa" href="#" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Abrir WhatsApp con mi pedido</a>
+      <button class="btn btn--secundario btn--ancho" id="resumenCerrar">Listo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VELA, LA ASISTENTE ============ -->
+<div class="vela-burbuja" id="velaBurbuja" hidden>
+  <p>Hola, soy Vela. ¿Te ayudo a elegir?</p>
+  <button class="btn-icono btn-icono--chico" id="velaBurbujaCerrar" aria-label="Cerrar mensaje de Vela"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+</div>
+<button class="vela-boton" id="velaBoton" aria-controls="velaChat" aria-expanded="false" aria-label="Abrir chat con Vela, la asistente">
+  <span class="vela-personaje" aria-hidden="true">
+    <svg viewBox="0 0 64 80">
+      <defs><linearGradient id="g-vela" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8892B"/><stop offset=".6" stop-color="#F2B23E"/><stop offset="1" stop-color="#FFE08A"/></linearGradient></defs>
+      <g class="vp-cuerpo">
+        <path d="M32 4c6 14 24 24 24 44a24 24 0 0 1-48 0C8 33 20 26 24 12c3 6 5 9 8 11 1-7 1-12 0-19z" fill="url(#g-vela)" stroke="#5A1A1A" stroke-width="3" stroke-linejoin="round"/>
+        <g class="vp-ojos"><ellipse cx="24" cy="50" rx="3" ry="4" fill="#3A1010"/><ellipse cx="40" cy="50" rx="3" ry="4" fill="#3A1010"/></g>
+        <path d="M25 60c4 4 10 4 14 0" stroke="#3A1010" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="18" cy="58" r="3" fill="#F28B6B" opacity=".55"/><circle cx="46" cy="58" r="3" fill="#F28B6B" opacity=".55"/>
+      </g>
+    </svg>
+  </span>
+  <span class="vela-boton__nombre">Vela</span>
+</button>
+
+<section class="vela-chat" id="velaChat" role="dialog" aria-modal="false" aria-labelledby="velaTitulo" hidden>
+  <header class="vela-chat__cabeza">
+    <span class="vela-personaje vela-personaje--chico" id="velaCara" aria-hidden="true"></span>
+    <div>
+      <h2 id="velaTitulo">Vela</h2>
+      <p>Asistente de AURAM</p>
+    </div>
+    <button class="btn-icono" id="velaCerrar" aria-label="Cerrar chat con Vela"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </header>
+  <div class="vela-chat__mensajes" id="velaMensajes" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="vela-chat__rapidas" id="velaRapidas" role="group" aria-label="Preguntas rápidas"></div>
+  <form class="vela-chat__form" id="velaForm" autocomplete="off">
+    <label class="sr" for="velaTexto">Escribe tu pregunta</label>
+    <input id="velaTexto" type="text" maxlength="200" placeholder="Escribe tu pregunta">
+    <button class="btn-icono btn-icono--lleno" type="submit" aria-label="Enviar pregunta"><svg aria-hidden="true"><use href="#i-enviar"/></svg></button>
+  </form>
+</section>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/vela-datos.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/vela.js"></script>
+</body>
+</html>

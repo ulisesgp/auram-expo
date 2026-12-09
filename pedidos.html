@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AURAM · Panel de pedidos</title>
+  <meta name="theme-color" content="#5A1A1A">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">
+  <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body class="panel-body">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-silencio" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-recargar" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-basura" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<p class="demo-banda" id="demoBanda" hidden>Modo de prueba: los pedidos se guardan solo en este navegador. PIN: 0000</p>
+
+<!-- ======= Entrada con PIN ======= -->
+<main class="entrada" id="entrada">
+  <form class="entrada__caja" id="formPin" autocomplete="off">
+    <img src="img/logo/emblema-192.webp" width="88" height="88" alt="AURAM">
+    <h1>Panel de pedidos</h1>
+    <p>Solo para el equipo de AURAM.</p>
+    <div class="campo">
+      <label for="pin">PIN del equipo</label>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-describedby="pinError" required>
+      <p class="campo__error" id="pinError" role="alert"></p>
+    </div>
+    <button class="btn btn--primario btn--ancho" type="submit" id="btnEntrar">Entrar</button>
+    <p class="entrada__nota" id="sinUrl" hidden>Todavía no hay dirección del script en <code>js/config.js</code>. Para probar, abre <a href="pedidos.html?demo=1">el modo de prueba</a>.</p>
+  </form>
+</main>
+
+<!-- ======= Panel ======= -->
+<div class="panel" id="panel" hidden>
+  <header class="panel__cabeza">
+    <div class="panel__titulo">
+      <img src="img/logo/emblema-96.webp" width="40" height="40" alt="">
+      <h1>Pedidos</h1>
+    </div>
+    <div class="panel__acciones">
+      <button class="btn-icono" id="btnSonido" aria-pressed="true" aria-label="Sonido de aviso: activado"><svg aria-hidden="true"><use href="#i-sonido"/></svg></button>
+      <button class="btn-icono" id="btnRecargar" aria-label="Actualizar ahora"><svg aria-hidden="true"><use href="#i-recargar"/></svg></button>
+      <button class="btn btn--secundario btn--chico" id="btnSalir">Salir</button>
+    </div>
+  </header>
+
+  <main class="panel__cuerpo">
+    <section class="cifras" aria-label="Resumen">
+      <div class="cifra cifra--pendiente"><p class="cifra__num" id="nPendientes">0</p><p class="cifra__etq">pedidos pendientes</p></div>
+      <div class="cifra cifra--vendido"><p class="cifra__num" id="nVendidas">0</p><p class="cifra__etq">velas vendidas</p></div>
+      <div class="cifra cifra--efectivo"><p class="cifra__num" id="nEfectivo">$0</p><p class="cifra__etq">efectivo cobrado</p></div>
+    </section>
+
+    <button class="btn btn--dorado btn--ancho btn-venta" id="btnVenta"><svg aria-hidden="true"><use href="#i-mas"/></svg> Venta rápida en el stand</button>
+
+    <div class="herramientas">
+      <div class="buscar">
+        <svg aria-hidden="true"><use href="#i-buscar"/></svg>
+        <label class="sr" for="buscar">Buscar por folio o nombre</label>
+        <input id="buscar" type="search" placeholder="Buscar folio o nombre" autocomplete="off">
+      </div>
+      <div class="filtros-estado" role="group" aria-label="Filtrar por estado" id="filtrosEstado"></div>
+    </div>
+
+    <p class="estado-red" id="estadoRed" aria-live="polite"></p>
+    <ul class="pedidos" id="pedidos" aria-live="polite"></ul>
+    <p class="pedidos__vacio" id="vacio" hidden>No hay pedidos con ese filtro.</p>
+  </main>
+</div>
+
+<!-- ======= Venta rápida ======= -->
+<div class="modal" id="modalVenta" role="dialog" aria-modal="true" aria-labelledby="tituloVenta" hidden>
+  <form class="modal__caja" id="formVenta">
+    <div class="modal__cabeza">
+      <h2 id="tituloVenta">Venta rápida en el stand</h2>
+      <button type="button" class="btn-icono" id="cerrarVenta" aria-label="Cerrar venta rápida"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <div class="campo">
+      <label for="ventaNombre">Nombre <span class="campo__ayuda">(opcional)</span></label>
+      <input id="ventaNombre" type="text" maxlength="40" autocomplete="off">
+    </div>
+    <div id="ventaLineas" class="venta-lineas"></div>
+    <button type="button" class="btn btn--secundario btn--ancho" id="ventaOtra"><svg aria-hidden="true"><use href="#i-mas"/></svg> Agregar otra vela</button>
+    <p class="venta-total" id="ventaTotal">1 vela · $35</p>
+    <p class="campo__error" id="ventaError" role="alert"></p>
+    <button type="submit" class="btn btn--primario btn--ancho" id="ventaGuardar">Registrar como vendido</button>
+  </form>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/api.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
