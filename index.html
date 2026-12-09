@@ -7,13 +7,13 @@
   <meta name="description" content="Velas aromáticas hechas a mano por estudiantes del CECyT 13: 8 figuras navideñas y 6 aromas, en bolsa con moño y listas para regalar. Apártalas para la Expo Mercadológica o pídelas por WhatsApp.">
   <meta name="theme-color" content="#5A1A1A">
   <meta property="og:title" content="AURAM · Velas navideñas artesanales con figura">
-  <meta property="og:description" content="8 figuras navideñas y 6 aromas, a $35 cada una. Hechas a mano por estudiantes del CECyT 13.">
+  <meta property="og:description" content="8 figuras navideñas y 6 aromas: velas grandes a $35 y bolsas con 3 velitas a $30. Hechas a mano por estudiantes del CECyT 13.">
   <meta property="og:image" content="img/velas/09-pinguino-verde-agua-640.webp">
   <link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">
   <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
   <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=6">
+  <link rel="stylesheet" href="css/estilos.css?v=7">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -85,8 +85,8 @@
           <span id="etiquetaTexto">Expo Mercadológica · <span data-dia>Hoy</span> de 9:00 a 11:00 · Stand en el gimnasio</span>
         </p>
         <h1 id="titulo-portada">Un pino, un pingüino o una estrella: velas navideñas para regalarle a todo tu grupo</h1>
-        <p class="portada__sub">Velas aromáticas hechas a mano en 8 figuras y 6 aromas, a $35 cada una. Van en su bolsa con moño, listas para el intercambio.</p>
-        <p class="portada__precio"><strong>$35</strong> <span>cada una · Pago en efectivo en el stand.</span></p>
+        <p class="portada__sub">Velas aromáticas hechas a mano en 8 figuras y 6 aromas: velas grandes a $35 y bolsas con 3 velitas a $30. Van con moño, listas para el intercambio.</p>
+        <p class="portada__precio"><strong>Desde $30</strong> <span>Pago en efectivo en el stand.</span></p>
         <div class="botones">
           <a class="btn btn--primario" href="#catalogo" data-armar>Armar mi bolsa</a>
           <a class="btn btn--secundario" href="#catalogo">Ver las 8 figuras</a>
@@ -136,9 +136,9 @@
   <section class="seccion catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
     <div class="contenedor">
       <div class="seccion__cabeza revelar">
-        <p class="sello">Cualquier diseño, $35</p>
+        <p class="sello">Velas grandes $35 · Bolsa con 3 velitas $30</p>
         <h2 id="titulo-catalogo">Elige tu figura</h2>
-        <p>Ocho figuras, cada una en el aroma que tú elijas. Todas cuestan $35.</p>
+        <p>Ocho figuras, cada una en el aroma que tú elijas. Las velas grandes cuestan $35 y las bolsas con 3 velitas, $30.</p>
       </div>
       <div class="filtros revelar" role="group" aria-label="Filtrar por color" id="filtros"></div>
       <p class="sr" id="filtroEstado" aria-live="polite"></p>
@@ -169,10 +169,10 @@
     <div class="contenedor">
       <div class="seccion__cabeza revelar">
         <h2 id="titulo-porque">Hay velas para lucir en una mesa. Las nuestras son para repartir.</h2>
-        <p>Son pequeñas, tienen forma navideña y van en su propia bolsa con moño. Cuestan $35 cada una, así que con $350 le das una a 10 personas.</p>
+        <p>Son pequeñas, tienen forma navideña y van en su propia bolsa con moño. Las grandes cuestan $35 y la bolsa con 3 velitas, $30, así que con $350 le das una vela grande a 10 personas.</p>
       </div>
       <ul class="razones">
-        <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-grupo"/></svg></span><h3>Una para cada quien</h3><p>$35 por vela. Alcanza para todo tu intercambio.</p></li>
+        <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-grupo"/></svg></span><h3>Una para cada quien</h3><p>Desde $30. Alcanza para todo tu intercambio.</p></li>
         <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-moño"/></svg></span><h3>Listas para regalar</h3><p>Cada una va en su bolsa de celofán con moño guinda.</p></li>
         <li class="razon revelar"><span class="razon__icono"><svg aria-hidden="true"><use href="#i-mano"/></svg></span><h3>Hechas a mano en tu escuela</h3><p>Las hacemos estudiantes del CECyT 13, figura por figura.</p></li>
       </ul>
@@ -185,7 +185,11 @@
           <input type="range" id="calcRango" min="1" max="30" value="10" step="1">
           <button class="btn-redondo" id="calcMas" aria-label="Una persona más"><svg aria-hidden="true"><use href="#i-mas"/></svg></button>
         </div>
-        <p class="calculadora__resultado" aria-live="polite"><span id="calcPersonas">10</span> <span id="calcPalabra">personas</span> = <strong>$<span id="calcTotal">350</span></strong></p>
+        <div class="calculadora__resultado" aria-live="polite">
+          <p class="calculadora__gente"><span id="calcPersonas">10</span> <span id="calcPalabra">personas</span></p>
+          <p class="calculadora__opcion">Una vela grande a cada quien <strong>$<span id="calcTotal">350</span></strong></p>
+          <p class="calculadora__opcion">Una bolsa con 3 velitas a cada quien <strong>$<span id="calcTotal3">300</span></strong></p>
+        </div>
         <a class="btn btn--primario" href="#catalogo" data-armar>Armar mi bolsa</a>
       </div>
     </div>
@@ -225,7 +229,7 @@
       </div>
       <div class="acordeon revelar">
         <details><summary>¿Dónde las compro?</summary><p>En nuestro stand de la Expo Mercadológica, dentro del gimnasio del CECyT 13, <span data-dia-min>hoy</span> de 9:00 a 11:00.</p></details>
-        <details><summary>¿Cuánto cuestan?</summary><p>$35 cada una, cualquier diseño.</p></details>
+        <details><summary>¿Cuánto cuestan?</summary><p>Las velas grandes, $35 cada una. La bolsa con 3 velitas, $30.</p></details>
         <details><summary>¿Cómo pago?</summary><p>En efectivo, en el stand. Por ahora no aceptamos transferencias.</p></details>
         <details><summary>¿Hacen pedidos para intercambio o posada?</summary><p>Sí. Arma tu bolsa con las piezas que necesites y apártala, o escríbenos por WhatsApp.</p></details>
         <details><summary>¿Y si se acaban?</summary><p>Llevamos piezas contadas a la expo y no hacemos pedidos después: todo se entrega en el stand. Si quieres una figura en especial, apártala desde aquí.</p></details>
@@ -357,11 +361,11 @@
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=6"></script>
-<script src="js/catalogo.js?v=6"></script>
-<script src="js/vela-datos.js?v=6"></script>
-<script src="js/api.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
-<script src="js/vela.js?v=6"></script>
+<script src="js/config.js?v=7"></script>
+<script src="js/catalogo.js?v=7"></script>
+<script src="js/vela-datos.js?v=7"></script>
+<script src="js/api.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+<script src="js/vela.js?v=7"></script>
 </body>
 </html>

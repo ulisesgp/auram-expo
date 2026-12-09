@@ -3,14 +3,17 @@
    No hace falta tocar nada más de la página.
 
    - Para marcar una vela como agotada: cambia  agotado: false  por  agotado: true
-   - Para cambiar el precio: cambia  precio: 35  (y también PRECIO en apps-script/Codigo.gs)
+   - Precios: cada producto tiene su  precio  (velas grandes de una pieza: 35;
+     bolsas con 3 velitas: 30, con  piezas: 3 ). Si cambias un precio aquí,
+     cámbialo también en la lista PRODUCTOS de apps-script/Codigo.gs.
    - Si una figura solo viene en algunos aromas, cambia  aromas: "todos"
      por una lista, por ejemplo  aromas: ["vainilla", "menta"]
    - Si agregas o quitas una vela aquí, haz lo mismo en la lista PRODUCTOS
      de apps-script/Codigo.gs, para que el panel la acepte.
    ========================================================================= */
 window.AURAM = {
-  precio: 35,
+  precio: 35,        // precio de la vela grande (de una pieza)
+  precioBolsa3: 30,  // precio de la bolsa con 3 velitas
 
   whatsapp: "525574988805",         // 52 = México, luego el número sin espacios
   whatsappVisible: "55 7498 8805",
@@ -43,44 +46,42 @@ window.AURAM = {
     { id: "naranja",    nombre: "Naranja",    muestra: "#F0901E" }
   ],
 
-  // Cada producto se vende por pieza a $35.
-  // "variantes" solo existe cuando la misma foto muestra varios colores (el cliente elige uno).
+  // precio = lo que cuesta cada producto. piezas: 3 = bolsa con 3 velitas.
   productos: [
-    { id: "pino-verde-oscuro", figura: "pino", nombre: "Pino verde oscuro", colores: ["verde"],
+    { id: "pino-verde-oscuro", figura: "pino", nombre: "Pino verde oscuro", precio: 35, colores: ["verde"],
       foto: "img/velas/01-pino-verde-oscuro", alt: "Vela en forma de pino, verde oscuro, en bolsa de celofán con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "muneco-verde-agua", figura: "muneco", nombre: "Muñeco de nieve verde agua", colores: ["verde-agua"],
+    { id: "muneco-verde-agua", figura: "muneco", nombre: "Muñeco de nieve verde agua", precio: 35, colores: ["verde-agua"],
       foto: "img/velas/02-muneco-nieve-verde-agua", alt: "Vela en forma de muñeco de nieve, verde agua, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "nochebuena-verde", figura: "nochebuena", nombre: "Nochebuena verde", colores: ["verde"],
-      foto: "img/velas/03-nochebuena-verde", alt: "Velas en forma de hojas de nochebuena, verdes, en bolsa con moño guinda",
+    { id: "nochebuena-verde", figura: "nochebuena", nombre: "Bolsa de 3 nochebuenas verdes", precio: 30, piezas: 3, colores: ["verde"],
+      foto: "img/velas/03-nochebuena-verde", alt: "Bolsa con 3 velitas en forma de hojas de nochebuena, verdes, con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "casita-naranja", figura: "casita", nombre: "Casita naranja", colores: ["naranja"],
+    { id: "casita-naranja", figura: "casita", nombre: "Casita naranja", precio: 35, colores: ["naranja"],
       foto: "img/velas/04-casita-naranja", alt: "Vela en forma de casita, naranja, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "copo-morado", figura: "copo", nombre: "Copo de nieve morado", colores: ["morado"],
+    { id: "copo-morado", figura: "copo", nombre: "Copo de nieve morado", precio: 35, colores: ["morado"],
       foto: "img/velas/05-copo-nieve-morado", alt: "Vela en forma de copo de nieve, morada, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "hojas-verde-oscuro", figura: "nochebuena", nombre: "Hojas verde oscuro", colores: ["verde"],
-      foto: "img/velas/06-hojas-verde-oscuro", alt: "Velas en forma de hoja, verde oscuro, en bolsa con moño guinda",
+    { id: "hojas-verde-oscuro", figura: "nochebuena", nombre: "Bolsa de 3 hojas verde oscuro", precio: 30, piezas: 3, colores: ["verde"],
+      foto: "img/velas/06-hojas-verde-oscuro", alt: "Bolsa con 3 velitas en forma de hoja, verde oscuro, con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "estrella", figura: "estrella", nombre: "Estrella", colores: ["verde-agua", "amarillo"],
-      variantes: [ { id: "verde-agua", nombre: "verde agua" }, { id: "amarillo", nombre: "amarilla" } ],
-      foto: "img/velas/07-estrellas-verde-agua-amarilla", alt: "Velas en forma de estrella, verde agua y amarilla, en bolsa con moño guinda",
+    { id: "estrella", figura: "estrella", nombre: "Bolsa de 3 estrellas verde agua y amarilla", precio: 30, piezas: 3, colores: ["verde-agua", "amarillo"],
+      foto: "img/velas/07-estrellas-verde-agua-amarilla", alt: "Bolsa con 3 velitas en forma de estrella, dos verde agua y una amarilla, con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "nochebuena-roja", figura: "nochebuena", nombre: "Nochebuena roja", colores: ["rojo"],
+    { id: "nochebuena-roja", figura: "nochebuena", nombre: "Nochebuena roja", precio: 35, colores: ["rojo"],
       foto: "img/velas/08-nochebuena-roja", alt: "Vela en forma de nochebuena, roja, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "pinguino-verde-agua", figura: "pinguino", nombre: "Pingüino verde agua", colores: ["verde-agua"],
+    { id: "pinguino-verde-agua", figura: "pinguino", nombre: "Pingüino verde agua", precio: 35, colores: ["verde-agua"],
       foto: "img/velas/09-pinguino-verde-agua", alt: "Vela en forma de pingüino, verde agua, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "muneco-vino", figura: "muneco", nombre: "Muñeco de nieve vino", colores: ["vino"],
+    { id: "muneco-vino", figura: "muneco", nombre: "Muñeco de nieve vino", precio: 35, colores: ["vino"],
       foto: "img/velas/10-muneco-nieve-vino", alt: "Vela en forma de muñeco de nieve, color vino, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "pino-verde", figura: "pino", nombre: "Pino verde", colores: ["verde"],
+    { id: "pino-verde", figura: "pino", nombre: "Pino verde", precio: 35, colores: ["verde"],
       foto: "img/velas/11-pino-verde", alt: "Vela en forma de pino, verde, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "angelito-verde-agua", figura: "angelito", nombre: "Angelito verde agua", colores: ["verde-agua"],
+    { id: "angelito-verde-agua", figura: "angelito", nombre: "Angelito verde agua", precio: 35, colores: ["verde-agua"],
       foto: "img/velas/12-angelito-verde-agua", alt: "Vela en forma de angelito, verde agua, en bolsa con moño guinda",
       aromas: "todos", agotado: false }
   ],

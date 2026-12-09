@@ -186,10 +186,10 @@
       (ag ? '<span class="agotado__marca">Agotado por ahora</span>' : "") +
       '<div class="tarjeta__foto"><img src="' + p.foto + '-360.webp" srcset="' + srcset(p) + '" sizes="(min-width: 960px) 270px, (min-width: 640px) 31vw, 46vw" width="360" height="480" loading="lazy" decoding="async" alt="' + esc(p.alt) + '"></div>' +
       '<div class="tarjeta__cuerpo">' +
-        "<h3>" + esc(p.nombre) + "</h3>" + variantes +
+        "<h3>" + esc(p.nombre) + "</h3>" + (p.piezas ? '<span class="tarjeta__piezas">' + p.piezas + " velitas en la bolsa</span>" : "") + variantes +
         '<label class="selector"><span>Aroma</span><select' + (ag ? " disabled" : "") + ' aria-describedby="err-' + p.id + '"><option value="">Elige uno</option>' + opciones + "</select></label>" +
         '<p class="selector__error" id="err-' + p.id + '" aria-live="polite"></p>' +
-        '<div class="tarjeta__fila"><span class="tarjeta__precio">' + pesos(C.precio) + "</span>" +
+        '<div class="tarjeta__fila"><span class="tarjeta__precio">' + pesos(API.precioDe(p.id)) + "</span>" +
           '<div class="cantidad" role="group" aria-label="Cantidad">' +
             '<button type="button" data-paso="-1" aria-label="Quitar una"' + (ag ? " disabled" : "") + '><svg aria-hidden="true"><use href="#i-menos"/></svg></button>' +
             '<output aria-live="polite">1</output>' +
@@ -360,14 +360,15 @@
 
   /* =================== CALCULADORA =================== */
   function calculadora() {
-    var rango = $("#calcRango"), np = $("#calcPersonas"), pal = $("#calcPalabra"), tot = $("#calcTotal");
+    var rango = $("#calcRango"), np = $("#calcPersonas"), pal = $("#calcPalabra"), tot = $("#calcTotal"), tot3 = $("#calcTotal3");
     function pintar() {
       var n = +rango.value;
       np.textContent = n;
       pal.textContent = n === 1 ? "persona" : "personas";
       contar(tot, +tot.textContent, n * C.precio, 260);
+      contar(tot3, +tot3.textContent, n * C.precioBolsa3, 260);
       if (!sinMovimiento()) { tot.parentElement.classList.remove("salta"); void tot.offsetWidth; tot.parentElement.classList.add("salta"); }
-      rango.setAttribute("aria-valuetext", n + " " + pal.textContent + ", " + pesos(n * C.precio));
+      rango.setAttribute("aria-valuetext", n + " " + pal.textContent + ": " + pesos(n * C.precio) + " con velas grandes o " + pesos(n * C.precioBolsa3) + " con bolsas de 3 velitas");
     }
     rango.addEventListener("input", pintar);
     $("#calcMenos").addEventListener("click", function () { rango.value = Math.max(1, +rango.value - 1); pintar(); });
@@ -449,13 +450,13 @@
           '<button type="button" data-k="' + k + '" data-d="-1" aria-label="Quitar una"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>' +
           "<output>" + i.cant + "</output>" +
           '<button type="button" data-k="' + k + '" data-d="1" aria-label="Agregar una"><svg aria-hidden="true"><use href="#i-mas"/></svg></button></div>' +
-          '<span class="item__precio">' + pesos(i.cant * C.precio) + "</span>" +
+          '<span class="item__precio">' + pesos(i.cant * API.precioDe(i.id)) + "</span>" +
           '<button type="button" class="btn-icono" data-quitar="' + k + '" aria-label="Quitar ' + esc(API.nombreItem(i)) + ' de la bolsa"><svg aria-hidden="true"><use href="#i-basura"/></svg></button>' +
         "</div></div></li>";
     }).join("");
     // velitas dentro de la bolsa de celofán
     var minis = [];
-    bolsa.forEach(function (i) { for (var n = 0; n < i.cant && minis.length < 18; n++) minis.push(colorInfo(i.color).muestra); });
+    bolsa.forEach(function (i) { for (var n = 0; n < i.cant * API.piezasDe(i.id) && minis.length < 18; n++) minis.push(colorInfo(i.color).muestra); });
     var cont = $("#celofanVelas");
     cont.innerHTML = minis.map(function (c, n) { return '<span class="mini-vela' + (n >= minisPrevios && !sinMovimiento() ? " cae" : "") + '" style="--c:' + c + ";animation-delay:" + ((n - minisPrevios) * 60) + 'ms"></span>'; }).join("");
     minisPrevios = minis.length;

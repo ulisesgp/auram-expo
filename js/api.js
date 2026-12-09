@@ -28,11 +28,19 @@
   }
   function lineaItem(item) {
     var a = aroma(item.aroma);
-    return item.cant + " " + nombreItem(item) + ", aroma " + (a ? a.nombre.toLowerCase() : item.aroma);
+    var n = nombreItem(item);
+    if (item.cant > 1) n = n.replace(/^Bolsa /, "Bolsas ");
+    return item.cant + " " + n + ", aroma " + (a ? a.nombre.toLowerCase() : item.aroma);
   }
+  function precioDe(id) { var p = producto(id); return p && p.precio != null ? p.precio : C.precio; }
+  function piezasDe(id) { var p = producto(id); return (p && p.piezas) || 1; }
+  // velas = velitas que se llevan (una bolsa de 3 cuenta 3); pesos = suma de precios
   function totales(items) {
-    var velas = items.reduce(function (s, i) { return s + i.cant; }, 0);
-    return { velas: velas, pesos: velas * C.precio };
+    return items.reduce(function (t, i) {
+      t.velas += i.cant * piezasDe(i.id);
+      t.pesos += i.cant * precioDe(i.id);
+      return t;
+    }, { velas: 0, pesos: 0 });
   }
 
   /* ---------- llamada real ---------- */
@@ -81,7 +89,7 @@
   function demo(datos) {
     return new Promise(function (ok) { setTimeout(ok, 350); }).then(function () {
       var d = leerDemo();
-      var conPin = ["listar", "estado", "venta", "pin"];
+      var conPin = ["listar", "estado", "venta", "pin", "nota"];
       if (conPin.indexOf(datos.accion) >= 0 && String(datos.pin) !== DEMO_PIN) return { ok: false, error: "PIN incorrecto" };
       if (datos.accion === "crear" || datos.accion === "venta") {
         var items = (datos.items || []).filter(function (i) { return producto(i.id); });
@@ -92,12 +100,18 @@
         d.pedidos.unshift({ folio: folio, fecha: new Date().toISOString(), nombre: String(datos.nombre || "").slice(0, 40),
           productos: items.map(lineaItem).join("\n"), velas: t.velas, total: t.pesos,
           canal: datos.accion === "venta" ? "Stand" : (datos.canal || "Página"),
-          estado: datos.accion === "venta" ? "Vendido" : "Pendiente", nota: "" });
+          estado: datos.accion === "venta" ? "Vendido" : "Pendiente", nota: datos.accion === "venta" ? String(datos.nota || "").slice(0, 300) : "" });
         guardarDemo(d);
         return { ok: true, folio: folio, velas: t.velas, total: t.pesos };
       }
       if (datos.accion === "pin") return { ok: true };
       if (datos.accion === "listar") return { ok: true, pedidos: d.pedidos };
+      if (datos.accion === "nota") {
+        var pn = d.pedidos.find(function (x) { return x.folio === datos.folio; });
+        if (!pn) return { ok: false, error: "No encontré ese folio" };
+        pn.nota = String(datos.nota || "").slice(0, 300); guardarDemo(d);
+        return { ok: true };
+      }
       if (datos.accion === "estado") {
         var p = d.pedidos.find(function (x) { return x.folio === datos.folio; });
         if (!p) return { ok: false, error: "No encontré ese folio" };
@@ -117,6 +131,8 @@
     nombreItem: nombreItem,
     lineaItem: lineaItem,
     totales: totales,
+    precioDe: precioDe,
+    piezasDe: piezasDe,
     reiniciarDemo: function () { localStorage.removeItem(DEMO_KEY); }
   };
 })();

@@ -459,7 +459,10 @@ p { margin: 0 0 1em; }
 .calculadora__control { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; }
 .calculadora input[type="range"] { flex: 1; min-width: 0; height: 44px; accent-color: var(--guinda); cursor: pointer; }
 .calculadora__resultado { font-family: var(--f-titulo); font-size: 1.6rem; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.calculadora__resultado strong { color: var(--guinda); font-size: 1.3em; }
+.calculadora__resultado strong { color: var(--guinda); font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.calculadora__gente { margin: 0 0 8px; }
+.calculadora__opcion { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; padding: 10px 14px; border-radius: 12px; background: var(--crema); font-family: var(--f-texto); font-size: 1rem; font-weight: 600; text-align: left; }
+.tarjeta__piezas { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--dorado-claro); color: #4A3608; font-size: .8rem; font-weight: 700; }
 .calculadora__resultado .salta { display: inline-block; animation: salta 360ms var(--rebote); }
 @keyframes salta { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-6px) scale(1.12); } 100% { transform: none; } }
 

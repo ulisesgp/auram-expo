@@ -68,6 +68,18 @@
 .pedido__botones button[data-estado="Vendido"] { --c: #2E8B57; --f: #E0F3E8; background: #2E8B57; color: #fff; }
 .pedido__botones button[data-estado="Vendido"]:hover { background: #256f46; }
 .pedido__botones button[data-estado="Cancelado"] { --c: #A0A0A0; --f: #EFEFEF; color: #555; }
+.nota { margin: 0 0 10px; }
+.nota__texto { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #FFF4CC; border: 1px solid #E8D27A; color: #3D2E00; font-size: 1rem; line-height: 1.4; }
+.nota__texto svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: #8A6A1F; }
+.nota__boton { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px dashed var(--linea); background: #fff; color: var(--guinda); font-weight: 700; }
+.nota__boton:hover { border-color: var(--guinda); }
+.nota__boton svg { width: 18px; height: 18px; }
+.nota--editando { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: #FFF9E3; border: 1px solid #E8D27A; }
+.nota__etq { font-weight: 700; font-size: .92rem; }
+.nota__campo { width: 100%; min-height: 84px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--linea); font-size: 1rem; resize: vertical; background: #fff; }
+.nota__campo:focus-visible { border-color: var(--guinda); }
+.nota__acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.nota__acciones .btn { min-height: 48px; }
 .pedidos__vacio { text-align: center; color: var(--tinta-2); padding: 24px; }
 
 /* venta rápida */

@@ -42,11 +42,11 @@ window.VELA_DATOS = {
       respuesta: "Estamos de 9:00 a 11:00 en el gimnasio. {cuenta}." },
     { id: "precio",
       claves: ["cuanto", "cuesta", "cuestan", "precio", "precios", "$", "costo", "cuestas", "vale", "valen", "cobran"],
-      respuesta: "${precio} cada una, cualquier diseño.",
+      respuesta: "Las velas grandes cuestan $35 y la bolsa con 3 velitas, $30.",
       acciones: ["figuras"] },
     { id: "descuento",
       claves: ["descuento", "promocion", "promo", "rebaja", "mayoreo", "oferta", "2x1", "paquete", "combo", "set"],
-      respuesta: "Todas cuestan ${precio}, cualquier diseño. No hay descuento por cantidad: cada vela se vende por pieza." },
+      respuesta: "No hay descuento por cantidad: las velas grandes cuestan $35 y la bolsa con 3 velitas, $30." },
     { id: "stand",
       claves: ["donde", "stand", "ubicacion", "ubicados", "gimnasio", "lugar", "encuentro", "ubican", "estan", "llego"],
       respuesta: "En el gimnasio del CECyT 13, {hoy} de 9:00 a 11:00." },
@@ -81,7 +81,7 @@ window.VELA_DATOS = {
       acciones: ["whatsapp"] },
     { id: "intercambio",
       claves: ["intercambio", "posada", "regalo", "regalar", "regalos", "amigo secreto", "grupo", "salon", "companeros", "amigos"],
-      respuesta: "Con $350 le das una a 10 personas. Arma tu bolsa y apártala. Si me dices cuántas personas son, te digo el total.",
+      respuesta: "Con $350 le das una vela grande a 10 personas, o con $300, una bolsa con 3 velitas. Arma tu bolsa y apártala. Si me dices cuántas personas son, te digo el total.",
       acciones: ["catalogo"] },
     { id: "cuantas",
       claves: ["cuantas quiero", "cuantas necesito", "cuantas compro", "cuantas", "personas", "cuanto seria", "total"],
@@ -148,7 +148,7 @@ window.VELA_DATOS = {
       vainilla: { producto: "muneco-vino",         texto: "Lo tuyo es la vainilla: dulce y cálido. Para acompañarla, un Muñeco de nieve vino." },
       naranja:  { producto: "casita-naranja",      texto: "Lo tuyo es la naranja: cítrico y fresco. Para acompañarla, una Casita naranja." },
       menta:    { producto: "pinguino-verde-agua", texto: "Lo tuyo es la menta: fresco e intenso. Para acompañarla, un Pingüino verde agua." },
-      limon:    { producto: "estrella", color: "amarillo", texto: "Lo tuyo es el limón: cítrico y ligero. Para acompañarlo, una Estrella amarilla." },
+      limon:    { producto: "estrella", color: "amarillo", texto: "Lo tuyo es el limón: cítrico y ligero. Para acompañarlo, una bolsa con 3 estrellas." },
       romero:   { producto: "pino-verde",          texto: "Lo tuyo es el romero: herbal, como una cocina en diciembre. Para acompañarlo, un Pino verde." }
     }
   }

@@ -8,6 +8,7 @@
   var CADA = 20000;
   var pin = sessionStorage.getItem("auram-pin") || "";
   var pedidos = [], conocidos = null, filtro = "", busqueda = "", timer = null, cargando = false;
+  var editando = null, borrador = "";   // anotación que se está escribiendo (no se pierde al actualizar)
   var sonido = localStorage.getItem("auram-sonido") !== "0";
 
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -63,7 +64,9 @@
       if (conocidos) r.pedidos.forEach(function (p) { if (!conocidos.has(p.folio)) nuevos.push(p.folio); });
       conocidos = new Set(r.pedidos.map(function (p) { return p.folio; }));
       pedidos = r.pedidos;
+      var activo = document.activeElement && document.activeElement.classList.contains("nota__campo");
       pintar(nuevos);
+      if (activo && editando) { var t = document.getElementById("nota-" + editando); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
       red(true);
       if (nuevos.length) { aviso(nuevos.length === 1 ? "Llegó el pedido " + nuevos[0] : "Llegaron " + nuevos.length + " pedidos"); if (sonido) campana(); }
     }).catch(function () { cargando = false; $("#btnRecargar").classList.remove("gira"); red(false); });
@@ -80,9 +83,10 @@
   /* ---------------- dibujar ---------------- */
   function pintar(nuevos) {
     nuevos = nuevos || [];
-    var pend = 0, velas = 0, efectivo = 0, cuenta = { "": pedidos.length };
+    var pend = 0, velas = 0, efectivo = 0, cuenta = { "": pedidos.length, "__nota": 0 };
     pedidos.forEach(function (p) {
       cuenta[p.estado] = (cuenta[p.estado] || 0) + 1;
+      if (p.nota) cuenta.__nota++;
       if (p.estado === "Pendiente") pend++;
       if (p.estado === "Vendido") { velas += Number(p.velas) || 0; efectivo += Number(p.total) || 0; }
     });
@@ -90,14 +94,15 @@
     $("#nVendidas").textContent = velas;
     $("#nEfectivo").textContent = pesos(efectivo);
 
-    $("#filtrosEstado").innerHTML = [""].concat(ESTADOS).map(function (e) {
-      return '<button type="button" data-filtro="' + e + '" aria-pressed="' + (filtro === e) + '">' + (e || "Todos") + "<b>" + (cuenta[e] || 0) + "</b></button>";
+    $("#filtrosEstado").innerHTML = [""].concat(ESTADOS, ["__nota"]).map(function (e) {
+      return '<button type="button" data-filtro="' + e + '" aria-pressed="' + (filtro === e) + '">' + (e === "__nota" ? "Con anotación" : (e || "Todos")) + "<b>" + (cuenta[e] || 0) + "</b></button>";
     }).join("");
 
     var q = normal(busqueda);
     var lista = pedidos.filter(function (p) {
-      if (filtro && p.estado !== filtro) return false;
-      if (q && normal(p.folio).indexOf(q) < 0 && normal(p.nombre).indexOf(q) < 0) return false;
+      if (filtro === "__nota") { if (!p.nota) return false; }
+      else if (filtro && p.estado !== filtro) return false;
+      if (q && normal(p.folio).indexOf(q) < 0 && normal(p.nombre).indexOf(q) < 0 && normal(p.nota).indexOf(q) < 0) return false;
       return true;
     });
     $("#vacio").hidden = lista.length > 0;
@@ -113,10 +118,54 @@
         '<p class="pedido__nombre">' + (p.nombre ? esc(p.nombre) : "<em>Sin nombre</em>") + "</p>" +
         '<ul class="pedido__productos">' + String(p.productos || "").split("\n").filter(Boolean).map(function (l) { return "<li>• " + esc(l) + "</li>"; }).join("") + "</ul>" +
         '<p class="pedido__total">' + plural(Number(p.velas) || 0, "vela", "velas") + " · " + pesos(p.total) + "</p>" +
-        (p.nota ? '<p class="pedido__meta">Nota: ' + esc(p.nota) + "</p>" : "") +
+        notaHTML(p) +
         '<div class="pedido__botones" role="group" aria-label="Cambiar estado de ' + esc(p.folio) + '">' + botones + "</div></li>";
     }).join("");
   }
+  function notaHTML(p) {
+    var f = esc(p.folio);
+    if (editando === p.folio) {
+      return '<div class="nota nota--editando">' +
+        '<label class="nota__etq" for="nota-' + f + '">Anotación de ' + f + "</label>" +
+        '<textarea id="nota-' + f + '" class="nota__campo" maxlength="300" rows="3" placeholder="Ej. Falta entregarle 1 pino; regresa a las 10:30">' + esc(borrador) + "</textarea>" +
+        '<div class="nota__acciones">' +
+          '<button type="button" class="btn btn--primario btn--chico" data-nota-guardar="' + f + '">Guardar</button>' +
+          '<button type="button" class="btn btn--secundario btn--chico" data-nota-cancelar="' + f + '">Cancelar</button>' +
+          (p.nota ? '<button type="button" class="btn btn--secundario btn--chico" data-nota-borrar="' + f + '">Borrar</button>' : "") +
+        "</div></div>";
+    }
+    return '<div class="nota">' +
+      (p.nota ? '<p class="nota__texto"><svg aria-hidden="true"><use href="#i-nota"/></svg><span><b>Anotación:</b> ' + esc(p.nota) + "</span></p>" : "") +
+      '<button type="button" class="nota__boton" data-nota-abrir="' + f + '"><svg aria-hidden="true"><use href="#i-nota"/></svg>' + (p.nota ? "Editar anotación" : "Agregar anotación") + "</button></div>";
+  }
+  function guardarNota(folio, texto) {
+    var p = pedidos.find(function (x) { return x.folio === folio; });
+    if (!p) return;
+    var antes = p.nota || "";
+    texto = String(texto || "").trim().slice(0, 300);
+    p.nota = texto; editando = null; borrador = ""; pintar();
+    API.llamar({ accion: "nota", pin: pin, folio: folio, nota: texto }).then(function (r) {
+      if (r && r.ok) aviso(texto ? "Anotación guardada en " + folio : "Anotación borrada de " + folio);
+      else { p.nota = antes; pintar(); aviso("No se guardó la anotación: " + ((r && r.error) || "error")); }
+    }).catch(function () { p.nota = antes; pintar(); aviso("Sin conexión: no se guardó la anotación de " + folio + "."); });
+  }
+  $("#pedidos").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-nota-abrir]"), g = e.target.closest("[data-nota-guardar]"),
+        c = e.target.closest("[data-nota-cancelar]"), b = e.target.closest("[data-nota-borrar]");
+    if (a) {
+      var p = pedidos.find(function (x) { return x.folio === a.dataset.notaAbrir; });
+      editando = a.dataset.notaAbrir; borrador = (p && p.nota) || ""; pintar();
+      var t = document.getElementById("nota-" + editando); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+    } else if (g) {
+      guardarNota(g.dataset.notaGuardar, document.getElementById("nota-" + g.dataset.notaGuardar).value);
+    } else if (c) {
+      var f = c.dataset.notaCancelar; editando = null; borrador = ""; pintar();
+      var ab = document.querySelector('[data-nota-abrir="' + f + '"]'); if (ab) ab.focus();
+    } else if (b) {
+      if (confirm("¿Borrar la anotación de " + b.dataset.notaBorrar + "?")) guardarNota(b.dataset.notaBorrar, "");
+    }
+  });
+  $("#pedidos").addEventListener("input", function (e) { if (e.target.classList.contains("nota__campo")) borrador = e.target.value; });
   $("#filtrosEstado").addEventListener("click", function (e) {
     var b = e.target.closest("[data-filtro]");
     if (!b) return;
@@ -201,8 +250,8 @@
     });
   }
   function totalVenta() {
-    var n = itemsVenta().reduce(function (s, i) { return s + i.cant; }, 0);
-    $("#ventaTotal").textContent = plural(n, "vela", "velas") + " · " + pesos(n * C.precio);
+    var t = API.totales(itemsVenta().filter(function (i) { return i.id; }));
+    $("#ventaTotal").textContent = plural(t.velas, "vela", "velas") + " · " + pesos(t.pesos);
   }
   lineas.addEventListener("click", function (e) {
     var l = e.target.closest(".venta-linea"); if (!l) return;
@@ -216,7 +265,7 @@
   $("#ventaOtra").addEventListener("click", function () { $(".v-prod", nuevaLinea()).focus(); });
   $("#btnVenta").addEventListener("click", function () {
     focoAntes = document.activeElement;
-    lineas.innerHTML = ""; $("#ventaNombre").value = ""; $("#ventaError").textContent = "";
+    lineas.innerHTML = ""; $("#ventaNombre").value = ""; $("#ventaNota").value = ""; $("#ventaError").textContent = "";
     nuevaLinea();
     modal.hidden = false;
     setTimeout(function () { $(".v-prod", lineas).focus(); }, 50);
@@ -233,7 +282,7 @@
     err.textContent = "";
     var b = $("#ventaGuardar");
     b.classList.add("cargando");
-    API.llamar({ accion: "venta", pin: pin, nombre: $("#ventaNombre").value.trim().slice(0, 40),
+    API.llamar({ accion: "venta", pin: pin, nombre: $("#ventaNombre").value.trim().slice(0, 40), nota: $("#ventaNota").value.trim().slice(0, 300),
       items: items.map(function (i) { return { id: i.id, color: i.color, aroma: i.aroma, cant: i.cant }; }) })
       .then(function (r) {
         b.classList.remove("cargando");

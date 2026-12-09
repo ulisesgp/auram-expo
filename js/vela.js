@@ -95,14 +95,14 @@
     if (num && (esperaNumero || contexto || tokens.length <= 2)) {
       esperaNumero = false;
       if (num.dinero) {
-        var cuantas = Math.floor(num.dinero / C.precio);
-        return decir(cuantas > 0
-          ? "Con " + pesos(num.dinero) + " te alcanzan " + plural(cuantas, "vela", "velas") + " de " + pesos(C.precio) + "."
-          : "Cada vela cuesta " + pesos(C.precio) + ".", ["catalogo"]);
+        var grandes = Math.floor(num.dinero / C.precio), bolsas3 = Math.floor(num.dinero / C.precioBolsa3);
+        return decir(bolsas3 > 0
+          ? "Con " + pesos(num.dinero) + " te alcanzan " + plural(grandes, "vela grande", "velas grandes") + " de " + pesos(C.precio) + " o " + plural(bolsas3, "bolsa", "bolsas") + " con 3 velitas de " + pesos(C.precioBolsa3) + "."
+          : "Las velas grandes cuestan " + pesos(C.precio) + " y la bolsa con 3 velitas, " + pesos(C.precioBolsa3) + ".", ["catalogo"]);
       }
       if (num.n > 0 && num.n <= 500) {
-        return decir((num.n === 1 ? "1 vela" : num.n + " velas") + " = " + pesos(num.n * C.precio) + ". " +
-          (num.n > 1 ? "Una para cada quien. " : "") + "Arma tu bolsa y apártala.", ["catalogo"]);
+        return decir("Para " + plural(num.n, "persona", "personas") + ": con vela grande son " + pesos(num.n * C.precio) +
+          "; con bolsa de 3 velitas, " + pesos(num.n * C.precioBolsa3) + ". Arma tu bolsa y apártala.", ["catalogo"]);
       }
     }
 
@@ -244,7 +244,7 @@
     }
     if (!aroma) return decir("¿En qué aroma quieres " + (cant > 1 ? "tus " + cant + " " : "tu ") + API.nombreItem({ id: p.id, color: col }) + "?", [], botonesAroma(p, col, cant));
     var item = { id: p.id, color: col, aroma: aroma, cant: cant };
-    decir(API.lineaItem(item) + ", " + pesos(cant * C.precio) + (cant > 1 ? ". ¿Las agrego a tu bolsa?" : ". ¿La agrego a tu bolsa?"), [],
+    decir(API.lineaItem(item) + ", " + pesos(cant * API.precioDe(p.id)) + (cant > 1 ? ". ¿Las agrego a tu bolsa?" : ". ¿La agrego a tu bolsa?"), [],
       '<div class="msj__acciones">' + botonAccion("Agregar a mi bolsa", function () { agregarDesdeChat(item); }, "btn--primario") +
       botonAccion("Ver en el catálogo", function () { cerrar(true); APP.irAProducto(p.id); }) + "</div>");
   }
@@ -277,7 +277,7 @@
     rapidas.innerHTML = D.rapidas.map(function (r) { return '<button type="button" class="rapida" data-rapida="' + r.id + '">' + esc(r.texto) + "</button>"; }).join("");
   }
   var RESP_RAPIDA = {
-    precio: function () { decir("$" + C.precio + " cada una, cualquier diseño."); },
+    precio: function () { decir("Las velas grandes cuestan " + pesos(C.precio) + " y la bolsa con 3 velitas, " + pesos(C.precioBolsa3) + "."); },
     stand: function () {
       if (APP.estadoExpo() === "despues") return responderIntencion({ id: "stand" });
       decir("En el gimnasio del CECyT 13, " + APP.textoHoy() + " de 9:00 a 11:00.");
