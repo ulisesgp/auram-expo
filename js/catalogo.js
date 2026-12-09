@@ -14,7 +14,7 @@ window.AURAM = {
 
   whatsapp: "525574988805",         // 52 = México, luego el número sin espacios
   whatsappVisible: "55 7498 8805",
-  instagram: "",                    // [FALTA: usuario de Instagram], ejemplo: "auram.velas"
+  instagram: "auram_.oficial",      // usuario de Instagram, sin @
 
   // Expo Mercadológica: miércoles 9 de diciembre de 2026, hora de la Ciudad de México (UTC-6)
   expo: {

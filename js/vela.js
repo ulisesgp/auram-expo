@@ -124,8 +124,7 @@
   function responderIntencion(x) {
     if (x.id === "recomienda") return iniciarJuego();
     if (x.id === "bolsa") return verBolsa();
-    if (x.id === "horario" && APP.estadoExpo() === "despues") return decir("La expo fue de 9:00 a 11:00 y ya terminó. Mándanos tu pedido por WhatsApp y acordamos la entrega.", ["whatsapp"]);
-    if (x.id === "stand" && APP.estadoExpo() === "despues") return decir("El stand estuvo en el gimnasio del CECyT 13 de 9:00 a 11:00. Ahora puedes pedir por WhatsApp.", ["whatsapp"]);
+    if (APP.estadoExpo() === "despues" && ["horario", "stand", "apartar", "entrega", "agotado", "intercambio", "cuantas"].indexOf(x.id) >= 0) return decir(TERMINO);
     if (x.esperaNumero) esperaNumero = true;
     if (x.id === "figuras") return mostrarFiguras(rellenar(x.respuesta));
     return decir(rellenar(x.respuesta), x.acciones || []);
@@ -188,7 +187,9 @@
   function verAromas() {
     decir(C.aromas.map(function (a) { return a.nombre + ": " + a.nota + "."; }).join("\n"), ["recomienda"]);
   }
+  var TERMINO = "La expo terminó a las 11:00 y ya no tomamos pedidos. Gracias por visitarnos. En Instagram somos @auram_.oficial.";
   function verBolsa() {
+    if (APP.estadoExpo() === "despues") return decir(TERMINO);
     var b = APP.bolsa();
     if (!b.length) return decir("Tu bolsa está vacía. ¿Te enseño las figuras?", ["figuras"]);
     var t = API.totales(b);
@@ -199,6 +200,7 @@
     decir("Esto llevas:", [], lista + "<p><strong>Total: " + plural(t.velas, "vela", "velas") + ", " + pesos(t.pesos) + ".</strong></p>" + botones);
   }
   function agregarDesdeChat(item) {
+    if (APP.estadoExpo() === "despues") return decir(TERMINO);
     if (APP.agregar(item)) {
       avivar();
       var t = API.totales(APP.bolsa());
@@ -211,6 +213,7 @@
     }).join("") + "</div>";
   }
   function ofrecerFigura(fig, aroma, color, cant) {
+    if (APP.estadoExpo() === "despues") return decir(TERMINO);
     cant = Math.max(1, Math.min(50, cant));
     var prods = C.productos.filter(function (p) { return p.figura === fig && !p.agotado; });
     if (!prods.length) return decir("Esa figura está agotada por ahora. Pregúntale al equipo en el stand o escríbenos por WhatsApp.", ["whatsapp"]);

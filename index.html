@@ -115,9 +115,9 @@
                 <linearGradient id="g-flama" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8892B"/><stop offset=".55" stop-color="#F7C04A"/><stop offset="1" stop-color="#FFF1C2"/></linearGradient>
                 <linearGradient id="g-cera" x1="0" x2="1"><stop offset="0" stop-color="#EDE6D3"/><stop offset=".5" stop-color="#FBF8EE"/><stop offset="1" stop-color="#E4DAC2"/></linearGradient>
               </defs>
-              <circle class="enciende__halo" cx="40" cy="36" r="34" fill="url(#g-luz)"/>
-              <g class="enciende__humo"><circle cx="40" cy="38" r="3"/><circle cx="43" cy="30" r="4"/><circle cx="38" cy="22" r="5"/></g>
-              <g class="enciende__fuego"><path d="M40 14c4 9 9 13 9 21a9 9 0 0 1-18 0c0-7 6-10 9-21z" fill="url(#g-flama)"/><path d="M40 30c2 4 4 6 4 9a4 4 0 0 1-8 0c0-3 2-5 4-9z" fill="#FFF8E1"/></g>
+              <circle class="enciende__halo" cx="40" cy="28" r="40" fill="url(#g-luz)"/>
+              <g class="enciende__humo"><circle cx="40" cy="30" r="3"/><circle cx="44" cy="20" r="4"/><circle cx="38" cy="10" r="5"/></g>
+              <g class="enciende__fuego"><path d="M40 2c6 13 14 18 14 30a14 14 0 0 1-28 0c0-10 9-15 14-30z" fill="url(#g-flama)" stroke="#E8892B" stroke-width="1"/><path d="M40 24c3 6 7 9 7 14a7 7 0 0 1-14 0c0-5 4-8 7-14z" fill="#FFF8E1"/></g>
               <path d="M40 46v-6" stroke="#3A2A20" stroke-width="2" stroke-linecap="round"/>
               <rect x="20" y="46" width="40" height="72" rx="6" fill="url(#g-cera)"/>
               <path d="M20 52c6 4 34 4 40 0" stroke="#E0D5BB" stroke-width="2" fill="none"/>
@@ -202,7 +202,7 @@
         <li class="paso revelar" id="paso2"><span class="paso__num" aria-hidden="true">2</span><p>Toca «Apartar mi pedido» y enséñanos la pantalla en el stand.</p></li>
         <li class="paso revelar"><span class="paso__num" aria-hidden="true">3</span><p>Pagas y te llevas tu bolsa con moño.</p></li>
       </ol>
-      <p class="pasos__nota revelar">¿No alcanzas a pasar al stand? <a href="#" data-wa-directo>Mándanos tu pedido por WhatsApp</a> y acordamos la entrega.</p>
+      <p class="pasos__nota revelar">¿Prefieres pedir por WhatsApp? <a href="#" data-wa-directo>Mándanos tu pedido</a> y lo recoges en el stand, dentro del gimnasio. Solo entregamos en la expo.</p>
     </div>
   </section>
 
@@ -228,7 +228,7 @@
         <details><summary>¿Cuánto cuestan?</summary><p>$35 cada una, cualquier diseño.</p></details>
         <details><summary>¿Cómo pago?</summary><p>En efectivo, en el stand. Por ahora no aceptamos transferencias.</p></details>
         <details><summary>¿Hacen pedidos para intercambio o posada?</summary><p>Sí. Arma tu bolsa con las piezas que necesites y apártala, o escríbenos por WhatsApp.</p></details>
-        <details><summary>¿Y si se acaban?</summary><p>Llevamos piezas contadas a la expo. Si se acaba tu figura, te la hacemos por pedido y acordamos la entrega. <mark class="falta">[FALTA: confirmar que sí hacen pedidos después de la expo y en cuántos días]</mark></p></details>
+        <details><summary>¿Y si se acaban?</summary><p>Llevamos piezas contadas a la expo y no hacemos pedidos después: todo se entrega en el stand. Si quieres una figura en especial, apártala desde aquí.</p></details>
         <details><summary>¿Puedo pedir un color o aroma que no aparece?</summary><p>Escríbenos por WhatsApp y te decimos si se puede.</p></details>
         <details><summary>¿Cómo cuido mi vela?</summary><p>Enciéndela sobre un plato o base que aguante el calor, lejos de cortinas, y no la dejes prendida si sales del cuarto.</p></details>
       </div>
@@ -252,9 +252,9 @@
     <p>Proyecto de estudiantes del CECyT No. 13 «Ricardo Flores Magón», IPN</p>
     <p class="pie__enlaces">
       <a href="https://wa.me/525574988805" target="_blank" rel="noopener" id="pieWa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp 55 7498 8805</a>
-      <span id="pieInsta"><svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram <mark class="falta">[FALTA]</mark></span>
+      <a href="https://www.instagram.com/auram_.oficial/" target="_blank" rel="noopener" id="pieInsta"><svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram @auram_.oficial</a>
     </p>
-    <p class="pie__falta">Entregas después de la expo: <mark class="falta">[FALTA: dónde]</mark></p>
+    <p>Entregas solo en la Expo Mercadológica, en nuestro stand del gimnasio.</p>
     <p class="pie__copy">© 2026</p>
   </div>
 </footer>
@@ -286,6 +286,7 @@
   <div class="bolsa__pie" id="bolsaPie">
     <p class="bolsa__total"><span id="bolsaVelas">0 velas</span> <strong>$<span id="bolsaTotal">0</span></strong></p>
     <p class="bolsa__pago">Pago en efectivo.</p>
+    <p class="bolsa__cerrada" id="bolsaCerrada" hidden>La expo ya terminó y no tomamos más pedidos. Gracias por visitarnos.</p>
     <div class="campo">
       <label for="nombre">Tu nombre <span class="campo__ayuda">(para buscar tu pedido)</span></label>
       <input id="nombre" name="nombre" type="text" maxlength="40" autocomplete="given-name" aria-describedby="nombreError">

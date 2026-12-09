@@ -72,20 +72,21 @@
     if (e === ultimoEstado) return;
     ultimoEstado = e;
     var despues = e === "despues";
-    $("#etiquetaTexto").innerHTML = despues ? "Pide por WhatsApp"
+    $("#etiquetaTexto").innerHTML = despues ? "La expo terminó · Gracias por visitarnos"
       : "Expo Mercadológica · <span data-dia>" + (esDiaExpo() ? "Hoy" : "Miércoles 9 de diciembre") + "</span> de 9:00 a 11:00 · Stand en el gimnasio";
-    $("#titulo-final").textContent = despues ? "Pide tus velas por WhatsApp" : "Pasa por tu bolsa antes de las 11:00";
+    $("#titulo-final").textContent = despues ? "La expo terminó" : "Pasa por tu bolsa antes de las 11:00";
     $("#finalTexto").textContent = despues
-      ? "Elige figuras y aromas, mándanos tu pedido y acordamos la entrega. Pagas en efectivo al recibir tu bolsa."
+      ? "Gracias por pasar por tu bolsa. Síguenos en Instagram."
       : "Elige figuras y aromas, apártalas aquí y recógelas en el gimnasio. Lleva efectivo.";
     var fb = $("#finalBoton");
-    fb.textContent = despues ? "Enviar mi pedido" : "Armar mi bolsa";
-    fb.dataset.modo = despues ? "whatsapp" : "";
-    $("#paso2 p").textContent = despues
-      ? "Toca «Enviar por WhatsApp» y confirmamos que haya piezas."
-      : "Toca «Apartar mi pedido» y enséñanos la pantalla en el stand.";
+    fb.textContent = despues ? "Ver nuestro Instagram" : "Armar mi bolsa";
+    fb.href = despues && C.instagram ? "https://www.instagram.com/" + encodeURIComponent(C.instagram.replace(/^@/, "")) + "/" : "#catalogo";
+    if (despues) { fb.target = "_blank"; fb.rel = "noopener"; } else fb.removeAttribute("target");
+    fb.dataset.modo = "";
     $("#btnApartar").hidden = despues;
-    $("#btnWhatsapp").classList.toggle("btn--whatsapp", true);
+    $("#btnWhatsapp").hidden = despues;
+    $("#nombre").closest(".campo").hidden = despues;
+    $("#bolsaCerrada").hidden = !despues;
     document.body.classList.toggle("expo-terminada", despues);
   }
 
@@ -391,6 +392,7 @@
     op = op || {};
     var p = API.producto(item.id);
     if (!p || p.agotado) return false;
+    if (estadoExpo() === "despues") { aviso("La expo ya terminó y no tomamos más pedidos"); return false; }
     item.cant = Math.max(1, Math.min(50, item.cant || 1));
     var ex = bolsa.find(function (i) { return clave(i) === clave(item); });
     if (ex) ex.cant = Math.min(50, ex.cant + item.cant); else bolsa.push(item);
@@ -637,9 +639,8 @@
     $("#resumenTitulo").textContent = p.nombre;
     $("#resumenLista").innerHTML = p.items.map(function (i) { return "<li>" + esc(API.lineaItem(i)) + "</li>"; }).join("");
     $("#resumenTotal").textContent = plural(t.velas, "vela", "velas") + " · " + pesos(t.pesos);
-    var porWa = p.canal === "WhatsApp" || estadoExpo() === "despues";
-    $("#resumenPaga").textContent = porWa
-      ? "Paga " + pesos(t.pesos) + " en efectivo al recibir tu bolsa."
+    $("#resumenPaga").textContent = p.canal === "WhatsApp"
+      ? "Paga " + pesos(t.pesos) + " en efectivo al recoger tu bolsa en el stand, dentro del gimnasio."
       : "Paga " + pesos(t.pesos) + " en efectivo en el stand, dentro del gimnasio.";
     var d = new Date(p.fecha);
     $("#resumenHora").textContent = "Pedido de las " + d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", timeZone: "America/Mexico_City" });
@@ -665,7 +666,9 @@
   function iniciar() {
     if (C.instagram) {
       var usuario = C.instagram.replace(/^@/, "");
-      $("#pieInsta").outerHTML = '<a href="https://instagram.com/' + encodeURIComponent(usuario) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram @' + esc(usuario) + "</a>";
+      var pi = $("#pieInsta");
+      pi.href = "https://www.instagram.com/" + encodeURIComponent(usuario) + "/";
+      pi.innerHTML = '<svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram @' + esc(usuario);
     }
     actualizarHora();
     setInterval(actualizarHora, 10000);
