@@ -77,7 +77,7 @@
     $("#titulo-final").textContent = despues ? "La expo terminó" : "Pasa por tu bolsa antes de las 11:00";
     $("#finalTexto").textContent = despues
       ? "Gracias por pasar por tu bolsa. Síguenos en Instagram."
-      : "Elige figuras y aromas, apártalas aquí y recógelas en el gimnasio. Lleva efectivo.";
+      : "Elige tus figuras, apártalas aquí y recógelas en el gimnasio. Ahí escoges color y aroma. Lleva efectivo.";
     var fb = $("#finalBoton");
     fb.textContent = despues ? "Ver nuestro Instagram" : "Armar mi bolsa";
     fb.href = despues && C.instagram ? "https://www.instagram.com/" + encodeURIComponent(C.instagram.replace(/^@/, "")) + "/" : "#catalogo";
@@ -173,22 +173,13 @@
   function srcset(p) { return p.foto + "-360.webp 360w, " + p.foto + "-640.webp 640w"; }
 
   function tarjetaHTML(p) {
-    var opciones = aromasDe(p).map(function (a) { return '<option value="' + a.id + '">' + esc(a.nombre) + "</option>"; }).join("");
-    var variantes = "";
-    if (p.variantes) {
-      variantes = '<fieldset class="variantes"><legend>Color</legend>' + p.variantes.map(function (v, i) {
-        return '<label class="variante"><input type="radio" name="var-' + p.id + '" value="' + v.id + '"' + (i === 0 ? " checked" : "") + ">" +
-          '<span><i style="background:' + colorInfo(v.id).muestra + '"></i>' + esc(v.nombre) + "</span></label>";
-      }).join("") + "</fieldset>";
-    }
     var ag = p.agotado;
-    return '<li class="tarjeta' + (ag ? " agotado" : "") + '" id="p-' + p.id + '" data-id="' + p.id + '" data-colores="' + p.colores.join(" ") + '">' +
+    return '<li class="tarjeta' + (ag ? " agotado" : "") + '" id="p-' + p.id + '" data-id="' + p.id + '" data-tipo="' + (p.tipo || "grande") + '">' +
       (ag ? '<span class="agotado__marca">Agotado por ahora</span>' : "") +
       '<div class="tarjeta__foto"><img src="' + p.foto + '-360.webp" srcset="' + srcset(p) + '" sizes="(min-width: 960px) 270px, (min-width: 640px) 31vw, 46vw" width="360" height="480" loading="lazy" decoding="async" alt="' + esc(p.alt) + '"></div>' +
       '<div class="tarjeta__cuerpo">' +
-        "<h3>" + esc(p.nombre) + "</h3>" + (p.piezas ? '<span class="tarjeta__piezas">' + p.piezas + " velitas en la bolsa</span>" : "") + variantes +
-        '<label class="selector"><span>Aroma</span><select' + (ag ? " disabled" : "") + ' aria-describedby="err-' + p.id + '"><option value="">Elige uno</option>' + opciones + "</select></label>" +
-        '<p class="selector__error" id="err-' + p.id + '" aria-live="polite"></p>' +
+        "<h3>" + esc(p.nombre) + "</h3>" + (p.piezas ? '<span class="tarjeta__piezas">' + p.piezas + " velitas en la bolsa</span>" : "") +
+        '<p class="tarjeta__nota">Color y aroma: pregúntalos en el stand</p>' +
         '<div class="tarjeta__fila"><span class="tarjeta__precio">' + pesos(API.precioDe(p.id)) + "</span>" +
           '<div class="cantidad" role="group" aria-label="Cantidad">' +
             '<button type="button" data-paso="-1" aria-label="Quitar una"' + (ag ? " disabled" : "") + '><svg aria-hidden="true"><use href="#i-menos"/></svg></button>' +
@@ -200,35 +191,22 @@
       "</div></li>";
   }
 
+  var TIPOS = [{ id: "", nombre: "Todas" }, { id: "grande", nombre: "Velas grandes · $35" }, { id: "bolsa3", nombre: "Bolsas de 3 velitas · $30" }];
   function catalogo() {
     var rejilla = $("#rejilla");
     rejilla.innerHTML = C.productos.map(tarjetaHTML).join("");
 
-    // filtros: solo colores que sí existen
-    var usados = {};
-    C.productos.forEach(function (p) { p.colores.forEach(function (c) { usados[c] = true; }); });
     var f = $("#filtros");
-    f.innerHTML = '<button type="button" class="filtro" data-color="" aria-pressed="true">Todas</button>' +
-      C.colores.filter(function (c) { return usados[c.id]; }).map(function (c) {
-        return '<button type="button" class="filtro" data-color="' + c.id + '" aria-pressed="false"><span class="filtro__muestra" style="background:' + c.muestra + '" aria-hidden="true"></span>' + esc(c.nombre) + "</button>";
-      }).join("");
+    f.innerHTML = TIPOS.map(function (t, k) {
+      return '<button type="button" class="filtro" data-tipo="' + t.id + '" aria-pressed="' + (k === 0) + '">' + esc(t.nombre) + "</button>";
+    }).join("");
     f.addEventListener("click", function (e) {
       var b = e.target.closest(".filtro");
       if (!b) return;
       $$(".filtro", f).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      filtrar(b.dataset.color, b.textContent.trim());
+      filtrar(b.dataset.tipo, b.textContent.trim());
     });
 
-    rejilla.addEventListener("change", function (e) {
-      var t = e.target.closest(".tarjeta");
-      if (!t) return;
-      if (e.target.tagName === "SELECT") {
-        var a = API.aroma(e.target.value);
-        t.style.setProperty("--aroma", a ? a.color : "");
-        t.classList.toggle("con-aroma", !!a);
-        if (a) { t.querySelector(".selector__error").textContent = ""; t.querySelector(".selector").classList.remove("error"); }
-      }
-    });
     rejilla.addEventListener("click", function (e) {
       var t = e.target.closest(".tarjeta");
       if (!t) return;
@@ -249,33 +227,25 @@
     });
   }
 
+  function itemDe(p, cant) { return { id: p.id, color: p.colores[0], aroma: "", cant: cant || 1 }; }
   function agregarDesdeTarjeta(t) {
     var p = API.producto(t.dataset.id);
-    var sel = t.querySelector("select");
-    if (!sel.value) {
-      t.querySelector(".selector").classList.add("error");
-      t.querySelector(".selector__error").textContent = "Elige un aroma.";
-      sel.focus();
-      return;
-    }
-    var radio = t.querySelector(".variantes input:checked");
-    var item = { id: p.id, color: radio ? radio.value : p.colores[0], aroma: sel.value, cant: +t.querySelector("output").textContent };
-    agregar(item, { origen: t.querySelector(".tarjeta__foto img") });
+    agregar(itemDe(p, +t.querySelector("output").textContent), { origen: t.querySelector(".tarjeta__foto img") });
     t.querySelector("output").textContent = "1";
   }
 
   // reacomodo suave al filtrar (técnica FLIP: solo transform y opacity)
-  function filtrar(color, nombre) {
+  function filtrar(tipo, nombre) {
     var cards = $$(".tarjeta");
     var antes = new Map();
     cards.forEach(function (c) { if (!c.classList.contains("oculta")) antes.set(c, c.getBoundingClientRect()); });
     var visibles = 0;
     cards.forEach(function (c) {
-      var ok = !color || c.dataset.colores.split(" ").indexOf(color) >= 0;
+      var ok = !tipo || c.dataset.tipo === tipo;
       c.classList.toggle("oculta", !ok);
       if (ok) visibles++;
     });
-    $("#filtroEstado").textContent = (color ? nombre + ": " : "Todas: ") + plural(visibles, "vela", "velas");
+    $("#filtroEstado").textContent = nombre + ": " + plural(visibles, "figura", "figuras");
     if (sinMovimiento() || !Element.prototype.animate) return;
     cards.forEach(function (c) {
       if (c.classList.contains("oculta")) return;
@@ -292,7 +262,7 @@
   function irAProducto(id) {
     var t = document.getElementById("p-" + id);
     if (!t) return;
-    if (t.classList.contains("oculta")) { $(".filtro[data-color='']").click(); }
+    if (t.classList.contains("oculta")) { $(".filtro[data-tipo='']").click(); }
     t.scrollIntoView({ behavior: sinMovimiento() ? "auto" : "smooth", block: "center" });
     t.classList.remove("destacada");
     void t.offsetWidth;
@@ -340,6 +310,7 @@
         return;
       }
       var aroma = calcularAroma(resp), r = J.resultados[aroma], p = API.producto(r.producto);
+      cuerpo.dataset.producto = p.id;
       cuerpo.innerHTML = '<div class="juego__resultado"><img src="' + p.foto + '-360.webp" width="120" height="160" alt="' + esc(p.alt) + '">' +
         "<div><h4>" + esc(API.aroma(aroma).nombre) + "</h4><p>" + esc(r.texto) + '</p><div class="juego__acciones">' +
         '<button type="button" class="btn btn--dorado" data-agregar>Agregar a mi bolsa</button>' +
@@ -351,8 +322,7 @@
       if (op) { resp.push(+op.dataset.op); pintar(); var b = cuerpo.querySelector("button"); if (b) b.focus({ preventScroll: true }); return; }
       if (e.target.closest("[data-otra]")) { resp = []; pintar(); cuerpo.querySelector("button").focus({ preventScroll: true }); return; }
       if (e.target.closest("[data-agregar]")) {
-        var aroma = cuerpo.dataset.aroma, r = J.resultados[aroma], p = API.producto(r.producto);
-        agregar({ id: p.id, color: r.color || p.colores[0], aroma: aroma, cant: 1 }, { origen: cuerpo.querySelector("img") });
+        agregar(itemDe(API.producto(cuerpo.dataset.producto), 1), { origen: cuerpo.querySelector("img") });
       }
     });
     pintar();
@@ -386,7 +356,9 @@
   }
 
   /* =================== BOLSA =================== */
-  var bolsa = leer("auram-bolsa", []).filter(function (i) { return API.producto(i.id) && API.aroma(i.aroma); });
+  // la bolsa guardada de antes (con aroma o productos que ya no existen) se limpia sola
+  var bolsa = leer("auram-bolsa", []).filter(function (i) { return API.producto(i.id); })
+    .map(function (i) { return itemDe(API.producto(i.id), i.cant); });
   var minisPrevios = 0;
   function clave(i) { return i.id + "|" + i.color + "|" + i.aroma; }
   function guardarBolsa() { guardar("auram-bolsa", bolsa); }
@@ -443,9 +415,9 @@
     contar($("#bolsaTotal"), +$("#bolsaTotal").textContent || 0, t.pesos, 420);
     contar($("#celofanTotal"), +$("#celofanTotal").textContent || 0, t.pesos, 420);
     $("#bolsaLista").innerHTML = bolsa.map(function (i, k) {
-      var p = API.producto(i.id), a = API.aroma(i.aroma);
+      var p = API.producto(i.id);
       return '<li class="item"><img src="' + p.foto + '-360.webp" width="56" height="75" alt="">' +
-        '<div><p class="item__nombre">' + esc(API.nombreItem(i)) + '</p><p class="item__aroma"><i style="--c:' + a.color + '"></i>Aroma ' + esc(a.nombre.toLowerCase()) + "</p>" +
+        '<div><p class="item__nombre">' + esc(API.nombreItem(i)) + '</p><p class="item__aroma">Color y aroma: en el stand</p>' +
         '<div class="item__fila"><div class="cantidad" role="group" aria-label="Cantidad de ' + esc(API.nombreItem(i)) + '">' +
           '<button type="button" data-k="' + k + '" data-d="-1" aria-label="Quitar una"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>' +
           "<output>" + i.cant + "</output>" +
@@ -554,6 +526,7 @@
     var t = API.totales(p.items);
     return "Hola AURAM, soy " + p.nombre + "." + (p.folio ? " Folio " + p.folio + "." : "") + " Quiero apartar:\n" +
       p.items.map(function (i) { return "• " + API.lineaItem(i); }).join("\n") +
+      "\nColor y aroma los escojo en el stand." +
       "\nTotal: " + plural(t.velas, "vela", "velas") + ", " + pesos(t.pesos) + ". Pago en efectivo.";
   }
   function enlaceWhatsApp(p) { return "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(mensajeWhatsApp(p)); }

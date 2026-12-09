@@ -30,6 +30,7 @@
     var a = aroma(item.aroma);
     var n = nombreItem(item);
     if (item.cant > 1) n = n.replace(/^Bolsa /, "Bolsas ");
+    if (!a) return item.cant + " " + n;
     return item.cant + " " + n + ", aroma " + (a ? a.nombre.toLowerCase() : item.aroma);
   }
   function precioDe(id) { var p = producto(id); return p && p.precio != null ? p.precio : C.precio; }
@@ -67,12 +68,12 @@
     if (!d) {
       var ahora = Date.now();
       var ej = [
-        ["Ana", [{ id: "pinguino-verde-agua", aroma: "vainilla", cant: 2 }, { id: "pino-verde", aroma: "menta", cant: 1 }], "Página", "Pendiente", 4],
-        ["Luis", [{ id: "estrella", color: "amarillo", aroma: "limon", cant: 3 }], "Página", "Apartado", 12],
-        ["Sofía", [{ id: "muneco-vino", aroma: "vainilla", cant: 1 }], "WhatsApp", "Pendiente", 20],
-        ["", [{ id: "nochebuena-roja", aroma: "naranja", cant: 2 }], "Stand", "Vendido", 28],
-        ["Diego", [{ id: "angelito-verde-agua", aroma: "lavanda", cant: 5 }], "Página", "Vendido", 35],
-        ["Valeria", [{ id: "nochebuena-verde", aroma: "romero", cant: 1 }], "Página", "Cancelado", 50]
+        ["Ana", [{ id: "pinguino", cant: 2 }, { id: "pino", cant: 1 }], "Página", "Pendiente", 4],
+        ["Luis", [{ id: "bolsa-estrellas", cant: 3 }], "Página", "Apartado", 12],
+        ["Sofía", [{ id: "muneco", cant: 1 }], "WhatsApp", "Pendiente", 20],
+        ["", [{ id: "nochebuena", cant: 2 }], "Stand", "Vendido", 28],
+        ["Diego", [{ id: "angelito", cant: 5 }], "Página", "Vendido", 35],
+        ["Valeria", [{ id: "bolsa-hojas", cant: 1 }], "Página", "Cancelado", 50]
       ];
       d = { ultimo: ej.length, pedidos: ej.map(function (e, i) {
         var t = totales(e[1]);

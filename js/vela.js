@@ -218,7 +218,7 @@
     var prods = C.productos.filter(function (p) { return p.figura === fig && !p.agotado; });
     if (!prods.length) return decir("Esa figura está agotada por ahora. Pregúntale al equipo en el stand o escríbenos por WhatsApp.", ["whatsapp"]);
     // elegir por color si lo dijeron
-    if (color && prods.length > 1) {
+    if (false && color && prods.length > 1) {
       var porColor = prods.filter(function (p) {
         if (color === "oscuro") return p.id.indexOf(color) >= 0;
         if (color === "verde") return p.colores.indexOf("verde") >= 0 && !/oscuro/.test(p.id);
@@ -235,16 +235,8 @@
     ofrecerProducto(prods[0], aroma, color, cant);
   }
   function ofrecerProducto(p, aroma, color, cant) {
-    var col = p.variantes ? (p.variantes.some(function (v) { return v.id === color; }) ? color : null) : p.colores[0];
-    if (p.variantes && !col) {
-      var html = '<div class="msj__acciones">' + p.variantes.map(function (v) {
-        return botonAccion(esc(p.nombre + " " + v.nombre), function () { ofrecerProducto(p, aroma, v.id, cant); });
-      }).join("") + "</div>";
-      return decir("¿De qué color la quieres?", [], html);
-    }
-    if (!aroma) return decir("¿En qué aroma quieres " + (cant > 1 ? "tus " + cant + " " : "tu ") + API.nombreItem({ id: p.id, color: col }) + "?", [], botonesAroma(p, col, cant));
-    var item = { id: p.id, color: col, aroma: aroma, cant: cant };
-    decir(API.lineaItem(item) + ", " + pesos(cant * API.precioDe(p.id)) + (cant > 1 ? ". ¿Las agrego a tu bolsa?" : ". ¿La agrego a tu bolsa?"), [],
+    var item = { id: p.id, color: p.colores[0], aroma: "", cant: cant };
+    decir(API.lineaItem(item) + ", " + pesos(cant * API.precioDe(p.id)) + ". El color y el aroma los escoges en el stand." + (cant > 1 ? " ¿Las agrego a tu bolsa?" : " ¿La agrego a tu bolsa?"), [],
       '<div class="msj__acciones">' + botonAccion("Agregar a mi bolsa", function () { agregarDesdeChat(item); }, "btn--primario") +
       botonAccion("Ver en el catálogo", function () { cerrar(true); APP.irAProducto(p.id); }) + "</div>");
   }
@@ -265,7 +257,7 @@
     }
     function resultado() {
       var aroma = APP.calcularAroma(resp), r = J.resultados[aroma], p = API.producto(r.producto);
-      var item = { id: p.id, color: r.color || p.colores[0], aroma: aroma, cant: 1 };
+      var item = { id: p.id, color: p.colores[0], aroma: "", cant: 1 };
       decir(r.texto, [], '<div class="msj__acciones">' + botonAccion("Agregar a mi bolsa", function () { agregarDesdeChat(item); }, "btn--primario") +
         botonAccion("Ver en el catálogo", function () { cerrar(true); APP.irAProducto(p.id); }) + "</div>");
     }

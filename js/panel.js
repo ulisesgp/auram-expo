@@ -219,14 +219,10 @@
   /* ---------------- venta rápida ---------------- */
   var modal = $("#modalVenta"), lineas = $("#ventaLineas"), focoAntes = null;
   function opcionesProducto() {
-    var o = [];
-    C.productos.forEach(function (p) {
-      if (p.variantes) p.variantes.forEach(function (v) { o.push('<option value="' + p.id + "|" + v.id + '">' + esc(p.nombre + " " + v.nombre) + (p.agotado ? " (agotado)" : "") + "</option>"); });
-      else o.push('<option value="' + p.id + "|" + p.colores[0] + '">' + esc(p.nombre) + (p.agotado ? " (agotado)" : "") + "</option>");
-    });
-    return o.join("");
+    return C.productos.map(function (p) {
+      return '<option value="' + p.id + '">' + esc(p.nombre) + " · " + pesos(API.precioDe(p.id)) + (p.agotado ? " (agotado)" : "") + "</option>";
+    }).join("");
   }
-  function opcionesAroma() { return C.aromas.map(function (a) { return '<option value="' + a.id + '">' + esc(a.nombre) + "</option>"; }).join(""); }
   var nLinea = 0;
   function nuevaLinea() {
     nLinea++;
@@ -234,7 +230,6 @@
     d.className = "venta-linea";
     d.innerHTML =
       '<label class="selector"><span>Figura</span><select class="v-prod" id="vp' + nLinea + '"><option value="">Elige la figura</option>' + opcionesProducto() + "</select></label>" +
-      '<label class="selector"><span>Aroma</span><select class="v-aroma"><option value="">Elige el aroma</option>' + opcionesAroma() + "</select></label>" +
       '<div class="venta-linea__fila"><div class="cantidad" role="group" aria-label="Cantidad">' +
         '<button type="button" data-d="-1" aria-label="Una menos"><svg aria-hidden="true"><use href="#i-menos"/></svg></button><output>1</output>' +
         '<button type="button" data-d="1" aria-label="Una más"><svg aria-hidden="true"><use href="#i-mas"/></svg></button></div>' +
@@ -245,8 +240,8 @@
   }
   function itemsVenta() {
     return $$(".venta-linea", lineas).map(function (l) {
-      var pv = $(".v-prod", l).value.split("|");
-      return { id: pv[0], color: pv[1], aroma: $(".v-aroma", l).value, cant: +$("output", l).textContent, _l: l };
+      var id = $(".v-prod", l).value, p = API.producto(id);
+      return { id: id, color: p ? p.colores[0] : "", aroma: "", cant: +$("output", l).textContent, _l: l };
     });
   }
   function totalVenta() {
@@ -277,8 +272,8 @@
   $("#formVenta").addEventListener("submit", function (e) {
     e.preventDefault();
     var items = itemsVenta(), err = $("#ventaError");
-    var mala = items.find(function (i) { return !i.id || !i.aroma; });
-    if (mala) { err.textContent = "Elige figura y aroma en cada vela."; (!mala.id ? $(".v-prod", mala._l) : $(".v-aroma", mala._l)).focus(); return; }
+    var mala = items.find(function (i) { return !i.id; });
+    if (mala) { err.textContent = "Elige la figura en cada línea."; $(".v-prod", mala._l).focus(); return; }
     err.textContent = "";
     var b = $("#ventaGuardar");
     b.classList.add("cargando");

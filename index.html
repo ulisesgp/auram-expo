@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AURAM · Velas navideñas artesanales con figura</title>
-  <meta name="description" content="Velas aromáticas hechas a mano por estudiantes del CECyT 13: 8 figuras navideñas y 6 aromas, en bolsa con moño y listas para regalar. Apártalas para la Expo Mercadológica o pídelas por WhatsApp.">
+  <meta name="description" content="Velas aromáticas hechas a mano por estudiantes del CECyT 13: 8 figuras navideñas en bolsa con moño, listas para regalar. Apártalas para la Expo Mercadológica o pídelas por WhatsApp.">
   <meta name="theme-color" content="#5A1A1A">
   <meta property="og:title" content="AURAM · Velas navideñas artesanales con figura">
-  <meta property="og:description" content="8 figuras navideñas y 6 aromas: velas grandes a $35 y bolsas con 3 velitas a $30. Hechas a mano por estudiantes del CECyT 13.">
+  <meta property="og:description" content="8 figuras navideñas: velas grandes a $35 y bolsas con 3 velitas a $30. Hechas a mano por estudiantes del CECyT 13.">
   <meta property="og:image" content="img/velas/09-pinguino-verde-agua-640.webp">
   <link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">
   <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
   <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=7">
+  <link rel="stylesheet" href="css/estilos.css?v=8">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -85,7 +85,7 @@
           <span id="etiquetaTexto">Expo Mercadológica · <span data-dia>Hoy</span> de 9:00 a 11:00 · Stand en el gimnasio</span>
         </p>
         <h1 id="titulo-portada">Un pino, un pingüino o una estrella: velas navideñas para regalarle a todo tu grupo</h1>
-        <p class="portada__sub">Velas aromáticas hechas a mano en 8 figuras y 6 aromas: velas grandes a $35 y bolsas con 3 velitas a $30. Van con moño, listas para el intercambio.</p>
+        <p class="portada__sub">Velas aromáticas hechas a mano en 8 figuras navideñas: velas grandes a $35 y bolsas con 3 velitas a $30. Van con moño, listas para el intercambio.</p>
         <p class="portada__precio"><strong>Desde $30</strong> <span>Pago en efectivo en el stand.</span></p>
         <div class="botones">
           <a class="btn btn--primario" href="#catalogo" data-armar>Armar mi bolsa</a>
@@ -138,9 +138,10 @@
       <div class="seccion__cabeza revelar">
         <p class="sello">Velas grandes $35 · Bolsa con 3 velitas $30</p>
         <h2 id="titulo-catalogo">Elige tu figura</h2>
-        <p>Ocho figuras, cada una en el aroma que tú elijas. Las velas grandes cuestan $35 y las bolsas con 3 velitas, $30.</p>
+        <p>Elige la figura que te guste. Las velas grandes cuestan $35 y las bolsas con 3 velitas, $30.</p>
+        <p class="aviso-stand">Las fotos son de ejemplo: <strong>el color y el aroma pueden variar</strong>. Consúltalos en nuestro stand cuando recojas tu bolsa.</p>
       </div>
-      <div class="filtros revelar" role="group" aria-label="Filtrar por color" id="filtros"></div>
+      <div class="filtros revelar" role="group" aria-label="Filtrar por tipo de vela" id="filtros"></div>
       <p class="sr" id="filtroEstado" aria-live="polite"></p>
       <ul class="rejilla" id="rejilla"></ul>
     </div>
@@ -150,14 +151,15 @@
   <section class="seccion aromas" id="aromas" aria-labelledby="titulo-aromas">
     <div class="contenedor">
       <div class="seccion__cabeza revelar">
-        <h2 id="titulo-aromas">Seis aromas para elegir</h2>
+        <h2 id="titulo-aromas">Nuestros aromas</h2>
+        <p>Estos son los aromas que hacemos. Los que hay hoy pueden variar: pregunta en el stand cuáles quedan.</p>
       </div>
       <ul class="aromas__lista" id="aromasLista"></ul>
 
       <div class="juego revelar" id="juego" aria-labelledby="titulo-juego">
         <div class="juego__cabeza">
           <h3 id="titulo-juego">¿Qué aroma eres?</h3>
-          <p>Tres preguntas rápidas y te recomendamos un aroma y una figura.</p>
+          <p>Tres preguntas rápidas y te recomendamos una figura y qué aroma pedir en el stand.</p>
         </div>
         <div class="juego__cuerpo" id="juegoCuerpo" aria-live="polite"></div>
       </div>
@@ -202,8 +204,8 @@
         <h2 id="titulo-pasos">Tu bolsa en 3 pasos</h2>
       </div>
       <ol class="pasos__lista">
-        <li class="paso revelar"><span class="paso__num" aria-hidden="true">1</span><p>Elige tus figuras y aromas.</p></li>
-        <li class="paso revelar" id="paso2"><span class="paso__num" aria-hidden="true">2</span><p>Toca «Apartar mi pedido» y enséñanos la pantalla en el stand.</p></li>
+        <li class="paso revelar"><span class="paso__num" aria-hidden="true">1</span><p>Elige tus figuras.</p></li>
+        <li class="paso revelar" id="paso2"><span class="paso__num" aria-hidden="true">2</span><p>Toca «Apartar mi pedido» y enséñanos la pantalla en el stand. Ahí escoges color y aroma.</p></li>
         <li class="paso revelar"><span class="paso__num" aria-hidden="true">3</span><p>Pagas y te llevas tu bolsa con moño.</p></li>
       </ol>
       <p class="pasos__nota revelar">¿Prefieres pedir por WhatsApp? <a href="#" data-wa-directo>Mándanos tu pedido</a> y lo recoges en el stand, dentro del gimnasio. Solo entregamos en la expo.</p>
@@ -233,7 +235,7 @@
         <details><summary>¿Cómo pago?</summary><p>En efectivo, en el stand. Por ahora no aceptamos transferencias.</p></details>
         <details><summary>¿Hacen pedidos para intercambio o posada?</summary><p>Sí. Arma tu bolsa con las piezas que necesites y apártala, o escríbenos por WhatsApp.</p></details>
         <details><summary>¿Y si se acaban?</summary><p>Llevamos piezas contadas a la expo y no hacemos pedidos después: todo se entrega en el stand. Si quieres una figura en especial, apártala desde aquí.</p></details>
-        <details><summary>¿Puedo pedir un color o aroma que no aparece?</summary><p>Escríbenos por WhatsApp y te decimos si se puede.</p></details>
+        <details><summary>¿Puedo escoger el color y el aroma?</summary><p>Sí, en nuestro stand. El color y el aroma pueden variar según lo que tengamos, así que ahí te decimos cuáles hay.</p></details>
         <details><summary>¿Cómo cuido mi vela?</summary><p>Enciéndela sobre un plato o base que aguante el calor, lejos de cortinas, y no la dejes prendida si sales del cuarto.</p></details>
       </div>
     </div>
@@ -243,7 +245,7 @@
   <section class="final" id="final" aria-labelledby="titulo-final">
     <div class="contenedor final__dentro revelar">
       <h2 id="titulo-final">Pasa por tu bolsa antes de las 11:00</h2>
-      <p id="finalTexto">Elige figuras y aromas, apártalas aquí y recógelas en el gimnasio. Lleva efectivo.</p>
+      <p id="finalTexto">Elige tus figuras, apártalas aquí y recógelas en el gimnasio. Ahí escoges color y aroma. Lleva efectivo.</p>
       <a class="btn btn--dorado" href="#catalogo" id="finalBoton" data-armar>Armar mi bolsa</a>
     </div>
   </section>
@@ -361,11 +363,11 @@
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=7"></script>
-<script src="js/catalogo.js?v=7"></script>
-<script src="js/vela-datos.js?v=7"></script>
-<script src="js/api.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
-<script src="js/vela.js?v=7"></script>
+<script src="js/config.js?v=8"></script>
+<script src="js/catalogo.js?v=8"></script>
+<script src="js/vela-datos.js?v=8"></script>
+<script src="js/api.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
+<script src="js/vela.js?v=8"></script>
 </body>
 </html>

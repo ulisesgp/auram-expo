@@ -59,7 +59,7 @@ window.VELA_DATOS = {
       acciones: ["figuras"] },
     { id: "aromas",
       claves: ["aroma", "aromas", "olor", "olores", "huele", "huelen", "fragancia", "esencia", "lavanda", "vainilla", "menta", "limon", "romero"],
-      respuesta: "Hay seis: lavanda, vainilla, naranja, menta, limón y romero. ¿Quieres que te recomiende uno?",
+      respuesta: "Hacemos lavanda, vainilla, naranja, menta, limón y romero, pero el aroma puede variar: en el stand te decimos cuáles hay. ¿Quieres que te recomiende uno?",
       acciones: ["recomienda"] },
     { id: "recomienda",
       claves: ["recomienda", "recomiendas", "recomiendame", "recomendacion", "sugiere", "sugerencia", "cual elijo", "no se cual", "ayudame a elegir", "que me llevo", "cual me llevo", "que aroma soy"],
@@ -100,9 +100,12 @@ window.VELA_DATOS = {
       claves: ["agotado", "agotada", "se acaban", "se acabo", "hay piezas", "existencia", "existencias", "disponible", "quedan piezas"],
       respuesta: "Llevamos piezas contadas a la expo y no hacemos pedidos después. Si no ves tu figura, pregúntale al equipo en el stand.",
       acciones: ["whatsapp"] },
+    { id: "color",
+      claves: ["color", "colores", "de que color", "que colores", "tono", "verde", "rojo", "morado", "azul", "rosa", "blanco"],
+      respuesta: "El color puede variar según lo que tengamos. Elige tu figura aquí y escoge el color en nuestro stand." },
     { id: "personalizado",
       claves: ["otro color", "otro aroma", "personaliz", "especial", "otra figura", "otro diseno", "a mi gusto", "grabado"],
-      respuesta: "Escríbenos por WhatsApp y te decimos si se puede.",
+      respuesta: "El color y el aroma se escogen en nuestro stand, según lo que tengamos. Para algo especial, escríbenos por WhatsApp.",
       acciones: ["whatsapp"] },
     { id: "saludo",
       claves: ["hola", "buenas", "buen dia", "buenos dias", "buenas tardes", "que tal", "hey", "holi", "ola"],
@@ -144,12 +147,12 @@ window.VELA_DATOS = {
         { texto: "Con luces y cobijas",        aromas: ["vainilla", "lavanda"] } ] }
     ],
     resultados: {
-      lavanda:  { producto: "angelito-verde-agua", texto: "Lo tuyo es la lavanda: floral y suave. Para acompañarla, un Angelito verde agua." },
-      vainilla: { producto: "muneco-vino",         texto: "Lo tuyo es la vainilla: dulce y cálido. Para acompañarla, un Muñeco de nieve vino." },
-      naranja:  { producto: "casita-naranja",      texto: "Lo tuyo es la naranja: cítrico y fresco. Para acompañarla, una Casita naranja." },
-      menta:    { producto: "pinguino-verde-agua", texto: "Lo tuyo es la menta: fresco e intenso. Para acompañarla, un Pingüino verde agua." },
-      limon:    { producto: "estrella", color: "amarillo", texto: "Lo tuyo es el limón: cítrico y ligero. Para acompañarlo, una bolsa con 3 estrellas." },
-      romero:   { producto: "pino-verde",          texto: "Lo tuyo es el romero: herbal, como una cocina en diciembre. Para acompañarlo, un Pino verde." }
+      lavanda:  { producto: "angelito",        texto: "Lo tuyo es la lavanda: floral y suave. Te va un Angelito; pide lavanda en el stand." },
+      vainilla: { producto: "muneco",          texto: "Lo tuyo es la vainilla: dulce y cálido. Te va un Muñeco de nieve; pide vainilla en el stand." },
+      naranja:  { producto: "casita",          texto: "Lo tuyo es la naranja: cítrico y fresco. Te va una Casita; pide naranja en el stand." },
+      menta:    { producto: "pinguino",        texto: "Lo tuyo es la menta: fresco e intenso. Te va un Pingüino; pide menta en el stand." },
+      limon:    { producto: "bolsa-estrellas", texto: "Lo tuyo es el limón: cítrico y ligero. Te va una bolsa de 3 estrellas; pide limón en el stand." },
+      romero:   { producto: "pino",            texto: "Lo tuyo es el romero: herbal, como una cocina en diciembre. Te va un Pino; pide romero en el stand." }
     }
   }
 };
