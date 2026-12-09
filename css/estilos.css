@@ -217,7 +217,7 @@ p { margin: 0 0 1em; }
 .cuenta[hidden] { display: none; }
 
 .portada__visual { position: relative; }
-.collage { position: relative; width: min(100%, 420px); aspect-ratio: 1 / 1; margin: 0 auto; }
+.collage { position: relative; width: min(100%, 420px); aspect-ratio: 1 / 1.12; margin: 0 auto; }
 .collage__foto {
   position: absolute; width: 46%; height: auto; border-radius: 14px; border: 6px solid #fff;
   box-shadow: var(--sombra-2); background: #fff;
@@ -226,10 +226,22 @@ p { margin: 0 0 1em; }
 .collage__foto.f2 { left: 51%; top: 0; transform: rotate(5deg); z-index: 2; }
 .collage__foto.f3 { left: 6%; top: 47%; transform: rotate(4deg); z-index: 1; }
 .collage__foto.f4 { left: 48%; top: 46%; transform: rotate(-4deg); }
+.collage::before {
+  content: ""; position: absolute; inset: -14%; z-index: -1; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 196, 92, .75), rgba(255, 170, 60, .25) 55%, transparent);
+  transition: opacity 600ms var(--salida);
+}
+.collage__luz {
+  position: absolute; inset: -4%; z-index: 4; pointer-events: none; opacity: 0; border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 170, 70, .55), rgba(255, 196, 110, .28) 50%, rgba(255, 210, 140, .12) 75%);
+  mix-blend-mode: multiply; transition: opacity 600ms var(--salida);
+}
+.portada__visual.iluminada .collage::before { opacity: 1; animation: luz 2.6s ease-in-out infinite; }
+.portada__visual.iluminada .collage__luz { opacity: 1; }
 
 .enciende {
   position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  width: min(100%, 360px); margin: -36px auto 0; padding: 10px 14px; border-radius: var(--r-grande);
+  width: min(100%, 360px); margin: 20px auto 0; padding: 10px 14px; border-radius: var(--r-grande);
   background: var(--papel); box-shadow: var(--sombra-3); border: 1px solid var(--linea);
 }
 .enciende__vela { width: 76px; height: 112px; flex: none; padding: 0; border: 0; background: none; border-radius: 12px; }
