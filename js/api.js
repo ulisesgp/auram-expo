@@ -62,7 +62,7 @@
         ["Ana", [{ id: "pinguino-verde-agua", aroma: "vainilla", cant: 2 }, { id: "pino-verde", aroma: "menta", cant: 1 }], "Página", "Pendiente", 4],
         ["Luis", [{ id: "estrella", color: "amarillo", aroma: "limon", cant: 3 }], "Página", "Apartado", 12],
         ["Sofía", [{ id: "muneco-vino", aroma: "vainilla", cant: 1 }], "WhatsApp", "Pendiente", 20],
-        ["", [{ id: "copo-rojo", aroma: "naranja", cant: 2 }], "Stand", "Vendido", 28],
+        ["", [{ id: "nochebuena-roja", aroma: "naranja", cant: 2 }], "Stand", "Vendido", 28],
         ["Diego", [{ id: "angelito-verde-agua", aroma: "lavanda", cant: 5 }], "Página", "Vendido", 35],
         ["Valeria", [{ id: "nochebuena-verde", aroma: "romero", cant: 1 }], "Página", "Cancelado", 50]
       ];

@@ -38,7 +38,7 @@ window.AURAM = {
     { id: "verde-agua", nombre: "Verde agua", muestra: "#4FB3A0" },
     { id: "rojo",       nombre: "Rojo",       muestra: "#B3261E" },
     { id: "vino",       nombre: "Vino",       muestra: "#5A1A2A" },
-    { id: "cafe",       nombre: "Café",       muestra: "#6E5A55" },
+    { id: "morado",     nombre: "Morado",     muestra: "#7A5C8A" },
     { id: "amarillo",   nombre: "Amarillo",   muestra: "#E3CD2F" },
     { id: "naranja",    nombre: "Naranja",    muestra: "#F0901E" }
   ],
@@ -46,8 +46,8 @@ window.AURAM = {
   // Cada producto se vende por pieza a $35.
   // "variantes" solo existe cuando la misma foto muestra varios colores (el cliente elige uno).
   productos: [
-    { id: "pino-verde-dorado", figura: "pino", nombre: "Pino verde dorado", colores: ["verde"],
-      foto: "img/velas/01-pino-verde-dorado", alt: "Vela en forma de pino, verde con brillo dorado, en bolsa de celofán con moño guinda",
+    { id: "pino-verde-oscuro", figura: "pino", nombre: "Pino verde oscuro", colores: ["verde"],
+      foto: "img/velas/01-pino-verde-oscuro", alt: "Vela en forma de pino, verde oscuro, en bolsa de celofán con moño guinda",
       aromas: "todos", agotado: false },
     { id: "muneco-verde-agua", figura: "muneco", nombre: "Muñeco de nieve verde agua", colores: ["verde-agua"],
       foto: "img/velas/02-muneco-nieve-verde-agua", alt: "Vela en forma de muñeco de nieve, verde agua, en bolsa con moño guinda",
@@ -58,8 +58,8 @@ window.AURAM = {
     { id: "casita-naranja", figura: "casita", nombre: "Casita naranja", colores: ["naranja"],
       foto: "img/velas/04-casita-naranja", alt: "Vela en forma de casita, naranja, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "copo-cafe", figura: "copo", nombre: "Copo de nieve café", colores: ["cafe"],
-      foto: "img/velas/05-copo-nieve-cafe", alt: "Vela en forma de copo de nieve, café, en bolsa con moño guinda",
+    { id: "copo-morado", figura: "copo", nombre: "Copo de nieve morado", colores: ["morado"],
+      foto: "img/velas/05-copo-nieve-morado", alt: "Vela en forma de copo de nieve, morada, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
     { id: "hojas-verde-oscuro", figura: "nochebuena", nombre: "Hojas verde oscuro", colores: ["verde"],
       foto: "img/velas/06-hojas-verde-oscuro", alt: "Velas en forma de hoja, verde oscuro, en bolsa con moño guinda",
@@ -68,8 +68,8 @@ window.AURAM = {
       variantes: [ { id: "verde-agua", nombre: "verde agua" }, { id: "amarillo", nombre: "amarilla" } ],
       foto: "img/velas/07-estrellas-verde-agua-amarilla", alt: "Velas en forma de estrella, verde agua y amarilla, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
-    { id: "copo-rojo", figura: "copo", nombre: "Copo de nieve rojo", colores: ["rojo"],
-      foto: "img/velas/08-copo-nieve-rojo", alt: "Vela en forma de copo de nieve, roja, en bolsa con moño guinda",
+    { id: "nochebuena-roja", figura: "nochebuena", nombre: "Nochebuena roja", colores: ["rojo"],
+      foto: "img/velas/08-nochebuena-roja", alt: "Vela en forma de nochebuena, roja, en bolsa con moño guinda",
       aromas: "todos", agotado: false },
     { id: "pinguino-verde-agua", figura: "pinguino", nombre: "Pingüino verde agua", colores: ["verde-agua"],
       foto: "img/velas/09-pinguino-verde-agua", alt: "Vela en forma de pingüino, verde agua, en bolsa con moño guinda",
@@ -87,11 +87,11 @@ window.AURAM = {
 
   // Las 8 figuras (para Vela). "producto" = la tarjeta a la que lleva al tocarla.
   figuras: [
-    { id: "nochebuena", nombre: "Nochebuena",      producto: "nochebuena-verde" },
+    { id: "nochebuena", nombre: "Nochebuena",      producto: "nochebuena-roja" },
     { id: "estrella",   nombre: "Estrella",        producto: "estrella" },
     { id: "pinguino",   nombre: "Pingüino",        producto: "pinguino-verde-agua" },
     { id: "angelito",   nombre: "Angelito",        producto: "angelito-verde-agua" },
-    { id: "copo",       nombre: "Copo de nieve",   producto: "copo-rojo" },
+    { id: "copo",       nombre: "Copo de nieve",   producto: "copo-morado" },
     { id: "muneco",     nombre: "Muñeco de nieve", producto: "muneco-verde-agua" },
     { id: "pino",       nombre: "Pino",            producto: "pino-verde" },
     { id: "casita",     nombre: "Casita",          producto: "casita-naranja" }

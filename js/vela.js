@@ -66,7 +66,7 @@
   function colorEn(n, tokens) {
     if (coincide("verde agua", n, tokens) || coincide("turquesa", n, tokens) || coincide("aqua", n, tokens)) return "verde-agua";
     if (coincide("amarilla", n, tokens) || coincide("amarillo", n, tokens)) return "amarillo";
-    if (coincide("dorado", n, tokens) || coincide("dorada", n, tokens)) return "dorado";
+    if (coincide("morado", n, tokens) || coincide("morada", n, tokens) || coincide("lila", n, tokens)) return "morado";
     if (coincide("vino", n, tokens)) return "vino";
     if (coincide("rojo", n, tokens) || coincide("roja", n, tokens)) return "rojo";
     if (coincide("cafe", n, tokens)) return "cafe";
@@ -220,8 +220,8 @@
     // elegir por color si lo dijeron
     if (color && prods.length > 1) {
       var porColor = prods.filter(function (p) {
-        if (color === "dorado" || color === "oscuro") return p.id.indexOf(color) >= 0;
-        if (color === "verde") return p.colores.indexOf("verde") >= 0 && !/dorado|oscuro/.test(p.id);
+        if (color === "oscuro") return p.id.indexOf(color) >= 0;
+        if (color === "verde") return p.colores.indexOf("verde") >= 0 && !/oscuro/.test(p.id);
         return p.colores.indexOf(color) >= 0;
       });
       if (porColor.length) prods = porColor;
