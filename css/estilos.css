@@ -233,11 +233,18 @@ p { margin: 0 0 1em; }
 }
 .collage__luz {
   position: absolute; inset: -4%; z-index: 4; pointer-events: none; opacity: 0; border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 100%, rgba(255, 170, 70, .55), rgba(255, 196, 110, .28) 50%, rgba(255, 210, 140, .12) 75%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 150, 40, .75), rgba(255, 185, 90, .45) 50%, rgba(255, 205, 130, .25) 80%);
   mix-blend-mode: multiply; transition: opacity 600ms var(--salida);
 }
 .portada__visual.iluminada .collage::before { opacity: 1; animation: luz 2.6s ease-in-out infinite; }
-.portada__visual.iluminada .collage__luz { opacity: 1; }
+.portada__visual.iluminada .collage__luz { opacity: 1; animation: destello 900ms ease-out; }
+@keyframes destello { 0% { opacity: 0; } 35% { opacity: 1; } 55% { opacity: .55; } 100% { opacity: 1; } }
+.enciende::before {
+  content: ""; position: absolute; inset: -10px; z-index: -1; border-radius: 30px; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 190, 80, .7), transparent); transition: opacity 600ms var(--salida);
+}
+.enciende.encendida::before { opacity: 1; }
+.enciende.encendida { border-color: var(--dorado); }
 
 .enciende {
   position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
